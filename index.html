@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Eskul Atletik — SMPN 19 Bogor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #070f1e;
+      --bg-navy: #0c1a33;
+      --glass-bg: rgba(15, 29, 56, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --neon-green: #39ff14;
+      --neon-green-dim: rgba(57, 255, 20, 0.16);
+      --neon-orange: #ff6b00;
+      --neon-orange-dim: rgba(255, 107, 0, 0.18);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(57, 255, 20, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(255, 107, 0, 0.14), transparent 42%),
+        linear-gradient(145deg, #050b16 0%, #0b1930 50%, #081224 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Loading Overlay */
+    #global-loader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(5, 11, 22, 0.85); backdrop-filter: blur(10px);
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    }
+    #global-loader.active { display: flex; }
+    .spinner-ring {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 4px solid rgba(57, 255, 20, 0.2); border-top-color: var(--neon-green);
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card-glow {
+      background: linear-gradient(135deg, rgba(19, 38, 72, 0.72), rgba(10, 21, 42, 0.65));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(57, 255, 20, 0.28);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(57, 255, 20, 0.05);
+    }
+
+    /* Toast Notifications */
+    #toast-container {
+      position: fixed; top: 20px; right: 20px; z-index: 9999;
+      display: flex; flex-direction: column; gap: 10px; max-width: 360px; width: calc(100% - 40px);
+    }
+    .toast {
+      padding: 14px 18px; border-radius: 14px;
+      background: rgba(12, 24, 48, 0.94); backdrop-filter: blur(14px);
+      border-left: 4px solid var(--neon-green);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      color: #fff; font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 12px;
+      animation: slideIn 0.3s ease forwards;
+    }
+    .toast.warning { border-left-color: var(--neon-orange); }
+    .toast.error { border-left-color: var(--danger); }
+    @keyframes slideIn { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; border: none; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; transition: all 0.22s ease; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #39ff14, #1ed760);
+      color: #051208; box-shadow: 0 6px 20px rgba(57, 255, 20, 0.3);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 26px rgba(57, 255, 20, 0.5); filter: brightness(1.06); }
+    .btn-orange {
+      background: linear-gradient(135deg, #ff6b00, #ff9100);
+      color: #fff; box-shadow: 0 6px 20px rgba(255, 107, 0, 0.32);
+    }
+    .btn-orange:hover { filter: brightness(1.08); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whatsapp:hover { box-shadow: 0 8px 26px rgba(37, 211, 102, 0.45); filter: brightness(1.06); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08); color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.15); border-color: var(--neon-green); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.35); color: #fff; }
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; border-radius: 9px; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-label {
+      display: block; font-size: 0.82rem; font-weight: 600; color: #cbd5e1;
+      margin-bottom: 6px; letter-spacing: 0.2px;
+    }
+    .form-label span.req { color: var(--neon-orange); }
+    .form-control {
+      width: 100%; padding: 12px 15px; border-radius: 12px;
+      background: rgba(7, 15, 30, 0.72); border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff; font-size: 0.92rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.15);
+    }
+    .form-control::placeholder { color: #64748b; }
+    select.form-control option { background: #0c1a33; color: #fff; }
+
+    .password-wrapper { position: relative; display: flex; align-items: center; }
+    .password-wrapper .form-control { padding-right: 44px; }
+    .toggle-pwd {
+      position: absolute; right: 12px; background: none; border: none;
+      color: var(--text-muted); cursor: pointer; display: flex; align-items: center; padding: 4px;
+    }
+    .toggle-pwd:hover { color: var(--neon-green); }
+
+    /* Auth Layout */
+    .auth-wrapper {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 24px 16px;
+    }
+    .auth-card { width: 100%; max-width: 460px; padding: 34px 28px; text-align: center; }
+    .register-card { max-width: 620px; }
+
+    .brand-logo-box {
+      width: 104px; height: 104px; margin: 0 auto 14px; border-radius: 50%;
+      padding: 4px; background: linear-gradient(135deg, var(--neon-green), var(--neon-orange));
+      box-shadow: 0 0 28px rgba(57, 255, 20, 0.28);
+    }
+    .auth-title {
+      font-size: 1.55rem; font-weight: 800; letter-spacing: -0.4px;
+      background: linear-gradient(90deg, #ffffff, #39ff14);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .auth-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 24px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* App Shell & Navigation */
+    .app-shell { display: none; min-height: 100vh; padding-bottom: 84px; }
+    .top-navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 15, 30, 0.84); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .nav-brand-logo { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 2px solid var(--neon-green); }
+    .nav-brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.1; }
+    .nav-brand-text span { font-size: 0.72rem; color: var(--neon-green); font-weight: 700; letter-spacing: 0.5px; }
+
+    .desktop-nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-item {
+      padding: 9px 16px; border-radius: 12px; background: transparent; border: 1px solid transparent;
+      color: var(--text-muted); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+    }
+    .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .nav-item.active {
+      color: var(--neon-green); background: var(--neon-green-dim);
+      border-color: rgba(57, 255, 20, 0.35);
+    }
+
+    .bottom-navbar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(7, 15, 30, 0.94); backdrop-filter: blur(20px);
+      border-top: 1px solid var(--glass-border); padding: 8px 6px;
+      justify-content: space-around;
+    }
+    .bottom-nav-item {
+      background: none; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; padding: 6px 10px; border-radius: 10px;
+    }
+    .bottom-nav-item.active { color: var(--neon-green); background: rgba(57, 255, 20, 0.1); }
+
+    @media (max-width: 820px) {
+      .desktop-nav-links { display: none; }
+      .bottom-navbar { display: flex; }
+      .top-navbar { padding: 10px 16px; }
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 26px 18px; }
+    .section-view { display: none; animation: fadeIn 0.28s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Profile Section */
+    .profile-header-card {
+      padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin-bottom: 24px;
+    }
+    .profile-avatar-box { position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+    .profile-avatar-img {
+      width: 132px; height: 132px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--neon-green); box-shadow: 0 0 24px rgba(57, 255, 20, 0.35);
+      background: #0e1d38;
+    }
+    .avatar-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge-role {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.74rem;
+      font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .badge-admin { background: var(--neon-orange-dim); color: var(--neon-orange); border: 1px solid var(--neon-orange); }
+    .badge-coach { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid #38bdf8; }
+    .badge-athlete { background: var(--neon-green-dim); color: var(--neon-green); border: 1px solid var(--neon-green); }
+
+    /* BMI Gradient Spectrum Bar */
+    .bmi-indicator-card {
+      background: rgba(9, 18, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .bmi-indicator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .bmi-indicator-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .bmi-indicator-right {
+      text-align: right;
+    }
+    .bmi-indicator-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #10d473;
+    }
+    .bmi-indicator-status {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .bmi-spectrum-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #48a9fe 0%, #10d473 35%, #eab308 68%, #ef4444 100%);
+      margin: 8px 0 14px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.45);
+    }
+    .bmi-spectrum-needle {
+      position: absolute;
+      top: 50%;
+      width: 5px;
+      height: 24px;
+      background: #ffffff;
+      border-radius: 3px;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.85), 0 0 6px rgba(255, 255, 255, 0.8);
+      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bmi-ideal-caption {
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+    .bmi-ideal-caption span {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-box {
+      padding: 20px; border-radius: 18px;
+      background: rgba(9, 18, 36, 0.65); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 1.75rem; font-weight: 800; margin: 6px 0 4px; color: #fff; }
+    .stat-sub { font-size: 0.82rem; font-weight: 600; }
+
+    /* News Feed & Detail */
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .news-card { overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .news-card:hover { transform: translateY(-4px); border-color: var(--neon-green); }
+    .news-media { width: 100%; height: 200px; object-fit: cover; background: #0a1428; }
+    .news-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .news-meta { font-size: 0.78rem; color: var(--neon-orange); font-weight: 700; margin-bottom: 6px; }
+    .news-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; line-height: 1.35; color: #fff; }
+    .news-excerpt { font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 16px; flex: 1; }
+
+    .news-share-bar {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Comments Section */
+    .comment-item {
+      background: rgba(7, 15, 30, 0.65); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .comment-author { font-weight: 700; font-size: 0.9rem; color: var(--neon-green); }
+    .comment-time { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Gallery Masonry */
+    .masonry-grid { columns: 3 260px; column-gap: 18px; }
+    .masonry-item {
+      break-inside: avoid; margin-bottom: 18px; border-radius: var(--radius-md); overflow: hidden;
+      position: relative; cursor: pointer; border: 1px solid var(--glass-border);
+      background: var(--glass-bg); transition: transform 0.25s ease;
+    }
+    .masonry-item:hover { transform: scale(1.015); border-color: var(--neon-orange); }
+    .masonry-item img { width: 100%; display: block; }
+    .masonry-caption { padding: 12px 14px; font-size: 0.86rem; color: #e2e8f0; }
+
+    /* Coach & Athlete Cards */
+    .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+    .person-card {
+      padding: 22px 18px; text-align: center; cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .person-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-green);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+    .person-avatar {
+      width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px;
+      border: 2px solid var(--neon-orange); background: #0f1f3d;
+    }
+    .person-card-hint {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--neon-green);
+      opacity: 0.85;
+    }
+
+    /* Person Detail Pop-Up & Interactive Photo Zoom */
+    .person-zoom-stage {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--neon-green);
+      box-shadow: 0 0 28px rgba(57, 255, 20, 0.28);
+      background: #071122;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      cursor: zoom-in;
+    }
+    .person-zoom-stage.zoomed {
+      cursor: grab;
+    }
+    .person-zoom-stage.zoomed:active {
+      cursor: grabbing;
+    }
+    .person-zoom-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+      pointer-events: none;
+    }
+    .person-zoom-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .person-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+      margin-top: 10px;
+    }
+    @media (max-width: 480px) {
+      .person-detail-grid { grid-template-columns: 1fr; }
+    }
+    .person-detail-item {
+      background: rgba(7, 15, 30, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .person-detail-item.full {
+      grid-column: 1 / -1;
+    }
+    .person-detail-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .person-detail-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.4;
+    }
+
+    /* Modals & Image Cropper */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(3, 7, 16, 0.82);
+      backdrop-filter: blur(10px); z-index: 9000; align-items: center; justify-content: center;
+      padding: 18px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: 100%; max-width: 540px; padding: 26px; position: relative; max-height: 92vh; overflow-y: auto; }
+
+    .cropper-stage {
+      width: 260px; height: 260px; margin: 14px auto; border-radius: 50%; overflow: hidden;
+      border: 3px solid var(--neon-green); position: relative; background: #050b16;
+      cursor: grab; touch-action: none; box-shadow: 0 0 25px rgba(57, 255, 20, 0.25);
+    }
+    .cropper-stage:active { cursor: grabbing; }
+    .cropper-stage canvas { width: 100%; height: 100%; display: block; }
+
+    .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .section-title { font-size: 1.45rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .accent-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+  </style>
+</head>
+<body>
+
+  <!-- Global Loader -->
+  <div id="global-loader">
+    <div class="spinner-ring"></div>
+    <p id="loader-text" style="font-weight:700; color:var(--neon-green); font-size:0.95rem;">Menghubungkan ke server...</p>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- SVG Logo Template -->
+  <svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo-atletik-smpn19" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="196" fill="#ffffff"/>
+      <circle cx="200" cy="200" r="186" fill="none" stroke="#163a21" stroke-width="6"/>
+      <circle cx="200" cy="200" r="134" fill="none" stroke="#163a21" stroke-width="3.5"/>
+      <defs>
+        <path id="topArc" d="M 56,200 A 144,144 0 1,1 344,200" />
+        <path id="bottomArc" d="M 44,200 A 156,156 0 0,0 356,200" />
+      </defs>
+      <text fill="#163a21" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="31" letter-spacing="11">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle">ATLETIK</textPath>
+      </text>
+      <text fill="#163a21" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="25.5" letter-spacing="4.5">
+        <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">SMPN 19 BOGOR</textPath>
+      </text>
+      <circle cx="48" cy="200" r="6.5" fill="#163a21"/>
+      <circle cx="352" cy="200" r="6.5" fill="#163a21"/>
+      <path d="M126 286 C125 245, 134 205, 152 178 C142 175, 122 179, 105 170 C97 166, 96 158, 104 152 C116 144, 132 135, 141 124 C135 112, 124 98, 122 80 C126 88, 133 98, 141 104 C139 87, 142 70, 148 58 C149 74, 150 92, 156 105 C163 92, 174 79, 185 73 C178 86, 171 98, 169 111 C182 103, 197 97, 211 94 C199 106, 183 116, 172 124 C184 122, 197 121, 206 125 C202 137, 191 146, 179 149 C187 165, 192 184, 189 205 C175 215, 148 250, 126 286 Z" fill="#163a21"/>
+      <path d="M133 148 Q144 143 151 150 Q141 153 133 148 Z" fill="#ffffff"/>
+      <path d="M124 294 Q205 248 298 244 L298 249 Q212 257 135 304 Z" fill="#7c9463"/>
+      <path d="M150 311 Q218 264 296 258 L293 268 Q224 276 168 317 Z" fill="#7c9463"/>
+      <path d="M185 322 Q234 286 288 278 L280 293 Q240 301 206 325 Z" fill="#7c9463"/>
+      <g fill="#163a21">
+        <circle cx="246" cy="157" r="14"/>
+        <path d="M236 172 L214 172 L192 185 L181 215 L190 219 L201 195 L215 189 L209 224 L189 258 L161 289 L169 296 L201 267 L222 238 L242 253 L219 281 L228 288 L260 256 C264 251 262 244 256 240 L234 224 L242 195 L256 211 L276 196 L271 188 L256 197 L244 179 Z"/>
+        <circle cx="276" cy="187" r="6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ==================== 1. AUTHENTICATION VIEW ==================== -->
+  <div id="auth-view" class="auth-wrapper">
+    <div id="login-card" class="glass-card-glow auth-card">
+      <div class="brand-logo-box">
+        <svg width="100%" height="100%"><use href="#logo-atletik-smpn19"/></svg>
+      </div>
+      <h2 class="auth-title">ESKUL ATLETIK</h2>
+      <p class="auth-subtitle">SMPN 19 Bogor</p>
+
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" id="login-username" class="form-control" placeholder="Masukkan username..." autocomplete="username" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="login-password" class="form-control" placeholder="Masukkan password..." autocomplete="current-password" />
+          <button type="button" class="toggle-pwd" onclick="togglePassword('login-password', this)" title="Tampilkan/Sembunyikan Password">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-start; align-items:center; margin-bottom:20px; font-size:0.85rem;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#cbd5e1;">
+          <input type="checkbox" id="login-remember" style="accent-color: var(--neon-green); width:16px; height:16px;" />
+          Ingat Saya
+        </label>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="handleLogin()">
+        Masuk ke Aplikasi
+      </button>
+
+      <button type="button" class="btn btn-glass" style="width:100%;" onclick="switchAuthPage('register')">
+        Daftar / Register Akun Baru
+      </button>
+    </div>
+
+    <div id="register-card" class="glass-card-glow auth-card register-card" style="display:none;">
+      <div class="brand-logo-box" style="width:82px; height:82px;">
+        <svg width="100%" height="100%"><use href="#logo-atletik-smpn19"/></svg>
+      </div>
+      <h2 class="auth-title">PENDAFTARAN ATLET BARU</h2>
+      <p class="auth-subtitle">Lengkapi data diri untuk bergabung di Eskul Atletik SMPN 19 Bogor</p>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="reg-fullname" class="form-control" placeholder="Contoh: Ahmad Fauzan" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kelas <span class="req">*</span></label>
+          <input type="text" id="reg-kelas" class="form-control" placeholder="Contoh: 8A / 9C" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Jenis Kelamin <span class="req">*</span></label>
+          <select id="reg-gender" class="form-control">
+            <option value="">-- Pilih Jenis Kelamin --</option>
+            <option value="Laki-Laki">Laki-Laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal Lahir <span class="req">*</span></label>
+          <input type="date" id="reg-dob" class="form-control" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Username <span class="req">*</span></label>
+          <input type="text" id="reg-username" class="form-control" placeholder="Username unik tanpa spasi" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password <span class="req">*</span></label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-password" class="form-control" placeholder="Minimal 6 karakter" />
+            <button type="button" class="toggle-pwd" onclick="togglePassword('reg-password', this)">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.1); margin: 8px 0 16px; padding-top:14px; text-align:left;">
+        <span style="font-size:0.8rem; color:var(--neon-green); font-weight:700;">DATA FISIK & KEBUGARAN (OPSIONAL — UNTUK ANALISIS BMI & TDEE)</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Tinggi Badan (cm)</label>
+          <input type="number" id="reg-height" class="form-control" placeholder="Contoh: 165" min="100" max="230" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Berat Badan (kg)</label>
+          <input type="number" id="reg-weight" class="form-control" placeholder="Contoh: 54" min="25" max="200" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Aktivitas Harian</label>
+        <select id="reg-activity" class="form-control">
+          <option value="">-- Pilih Tingkat Aktivitas Olahraga --</option>
+          <option value="1.2">Sangat Jarang Olahraga (Sedentari)</option>
+          <option value="1.375">Ringan (Latihan 1–3 hari/minggu)</option>
+          <option value="1.55">Sedang (Latihan Eskul 3–5 hari/minggu)</option>
+          <option value="1.725">Berat (Latihan Intensif 6–7 hari/minggu)</option>
+          <option value="1.9">Sangat Berat (Atlet Kompetisi / Latihan 2x sehari)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:20px;">
+        <button type="button" class="btn btn-glass" style="flex:1;" onclick="switchAuthPage('login')">
+          Kembali
+        </button>
+        <button type="button" class="btn btn-primary" style="flex:2;" onclick="handleRegister()">
+          Buat Akun
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="app-shell">
+    <header class="top-navbar">
+      <div class="nav-brand" onclick="navigateTo('profil')">
+        <div class="nav-brand-logo">
+          <svg width="100%" height="100%"><use href="#logo-atletik-smpn19"/></svg>
+        </div>
+        <div class="nav-brand-text">
+          <h1>ATLETIK SMPN 19 BOGOR</h1>
+          <span>ESKUL ATLETIK</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav-links">
+        <button class="nav-item active" data-nav="profil" onclick="navigateTo('profil')">
+          <span>👤</span> Profil
+        </button>
+        <button class="nav-item" data-nav="news" onclick="navigateTo('news')">
+          <span>📰</span> News
+        </button>
+        <button class="nav-item" data-nav="gallery" onclick="navigateTo('gallery')">
+          <span>🖼️</span> Gallery
+        </button>
+        <button class="nav-item" data-nav="people" onclick="navigateTo('people')">
+          <span>🏃</span> Coach/Athlete
+        </button>
+        <span id="admin-sheet-slot"></span>
+        <button class="btn btn-danger btn-sm" style="margin-left:6px;" onclick="handleLogout()">
+          Logout
+        </button>
+      </nav>
+
+      <button class="btn btn-danger btn-sm mobile-only-logout" style="display:none;" onclick="handleLogout()">
+        Logout
+      </button>
+    </header>
+
+    <nav class="bottom-navbar">
+      <button class="bottom-nav-item active" data-nav="profil" onclick="navigateTo('profil')">
+        <span style="font-size:1.25rem;">👤</span>
+        <span>Profil</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="news" onclick="navigateTo('news')">
+        <span style="font-size:1.25rem;">📰</span>
+        <span>News</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="gallery" onclick="navigateTo('gallery')">
+        <span style="font-size:1.25rem;">🖼️</span>
+        <span>Gallery</span>
+      </button>
+      <button class="bottom-nav-item" data-nav="people" onclick="navigateTo('people')">
+        <span style="font-size:1.25rem;">🏃</span>
+        <span>Coach/Athlete</span>
+      </button>
+    </nav>
+
+    <main class="container">
+      <!-- ==================== SECTION A: PROFIL ==================== -->
+      <section id="view-profil" class="section-view active">
+        <div class="glass-card-glow profile-header-card">
+          <div class="profile-avatar-box">
+            <img id="profile-avatar-display" class="profile-avatar-img" src="" alt="Foto Profil" />
+          </div>
+          <div style="flex:1; min-width:240px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+              <span id="profile-role-badge" class="badge-role badge-athlete">ATLET</span>
+              <span id="profile-kelas-badge" style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">Kelas -</span>
+            </div>
+            <h2 id="profile-greeting" style="font-size:1.65rem; font-weight:800; margin-bottom:4px;">Halo, Atlet!</h2>
+            <p id="profile-meta-info" style="font-size:0.88rem; color:var(--text-muted);">Username: - • Jenis Kelamin: -</p>
+
+            <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="openCropperFromFile(event, 'profile')" />
+            <div class="avatar-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('avatar-file-input').click()">
+                📤 Upload / Ganti Foto
+              </button>
+              <button type="button" class="btn btn-glass btn-sm" onclick="openCropperForExistingProfile()">
+                ✂️ Edit Posisi
+              </button>
+              <button type="button" class="btn btn-glass btn-sm" onclick="viewFullAvatar()">
+                🔍 View
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="removeAvatar()">
+                🗑️ Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:26px; margin-bottom:24px;">
+          <div class="section-header" style="margin-bottom:18px;">
+            <h3 class="section-title"><span class="accent-dot"></span> Analisis Tubuh & Kebutuhan Kalori (BMI & TDEE)</h3>
+          </div>
+
+          <div class="bmi-indicator-card">
+            <div class="bmi-indicator-header">
+              <div class="bmi-indicator-title">Skor BMI:</div>
+              <div class="bmi-indicator-right">
+                <div class="bmi-indicator-num" id="bmi-bar-score">-</div>
+                <div class="bmi-indicator-status" id="bmi-bar-status">Status: Belum diisi</div>
+              </div>
+            </div>
+            <div class="bmi-spectrum-track">
+              <div class="bmi-spectrum-needle" id="bmi-spectrum-needle" style="left: 50%;"></div>
+            </div>
+            <div class="bmi-ideal-caption">Rentang Ideal: <span>18.5 - 24.9</span></div>
+          </div>
+
+          <div id="body-stats-container" class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">KEBUTUHAN KALORI HARIAN (TDEE)</div>
+              <div class="stat-value" id="stat-tdee-score">-</div>
+              <div class="stat-sub" id="stat-bmr-sub" style="color:var(--neon-orange);">BMR Basal: - kkal/hari</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">PROFIL</div>
+              <div class="stat-value" style="font-size:1.3rem;" id="stat-anthro-summary">- cm / - kg</div>
+              <div class="stat-sub" id="stat-age-gender" style="color:#38bdf8;">Umur: - tahun</div>
+            </div>
+          </div>
+
+          <div style="background:rgba(6, 13, 26, 0.55); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:20px; margin-top:16px;">
+            <h4 style="font-size:0.98rem; font-weight:700; margin-bottom:14px; color:var(--neon-green);">
+              ⚡ Perbarui Data Fisik & Aktivitas
+            </h4>
+            <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Umur (Tahun)</label>
+                <input type="number" id="edit-age" class="form-control" min="8" max="80" oninput="liveRecalculateBodyStats()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Tinggi Badan (cm)</label>
+                <input type="number" id="edit-height" class="form-control" min="100" max="230" step="0.1" oninput="liveRecalculateBodyStats()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Berat Badan (kg)</label>
+                <input type="number" id="edit-weight" class="form-control" min="25" max="200" step="0.1" oninput="liveRecalculateBodyStats()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Aktivitas Harian</label>
+                <select id="edit-activity" class="form-control" onchange="liveRecalculateBodyStats()">
+                  <option value="">-- Pilih Aktivitas --</option>
+                  <option value="1.2">Sangat Jarang Olahraga (1.2)</option>
+                  <option value="1.375">Ringan: 1–3x/minggu (1.375)</option>
+                  <option value="1.55">Sedang: Eskul 3–5x/minggu (1.55)</option>
+                  <option value="1.725">Berat: Intensif 6–7x/minggu (1.725)</option>
+                  <option value="1.9">Sangat Berat: Kompetisi (1.9)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" onclick="saveProfilePhysicalData()">
+                🔄 Update
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION B: NEWS ==================== -->
+      <section id="view-news" class="section-view">
+        <div id="news-feed-container">
+          <div class="section-header">
+            <h2 class="section-title"><span class="accent-dot"></span> Berita & Pengumuman Eskul</h2>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-glass btn-sm" onclick="syncAllData(true)">🔄 Refresh</button>
+              <button id="btn-add-news" class="btn btn-orange" style="display:none;" onclick="openNewsModal()">
+                + Tambah Berita
+              </button>
+            </div>
+          </div>
+          <div id="news-list-grid" class="news-grid"></div>
+        </div>
+
+        <div id="news-detail-container" style="display:none;">
+          <button class="btn btn-glass" style="margin-bottom:18px;" onclick="closeNewsDetail()">
+            ← Kembali ke Feed
+          </button>
+          <article id="news-detail-content" class="glass-card" style="padding:26px; margin-bottom:24px;"></article>
+
+          <div class="glass-card" style="padding:24px;">
+            <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">💬 Diskusi & Komentar Atlet</h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:16px;">
+              Gunakan bahasa yang santun & sportif. Komentar dapat diedit/dihapus maksimal 15 menit setelah dikirim.
+            </p>
+            <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+              <input type="text" id="new-comment-input" class="form-control" style="flex:1; min-width:220px;" placeholder="Tulis komentar yang sopan dan membangun..." onkeydown="if(event.key==='Enter') submitComment()" />
+              <button class="btn btn-primary" onclick="submitComment()">Kirim Komentar</button>
+            </div>
+            <div id="comments-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION C: GALLERY ==================== -->
+      <section id="view-gallery" class="section-view">
+        <div class="section-header">
+          <h2 class="section-title"><span class="accent-dot"></span> Galeri Dokumentasi Latihan & Lomba</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-glass btn-sm" onclick="syncAllData(true)">🔄 Refresh</button>
+            <button id="btn-add-gallery" class="btn btn-orange" style="display:none;" onclick="openGalleryModal()">
+              + Tambah Foto Galeri
+            </button>
+          </div>
+        </div>
+        <div id="gallery-masonry" class="masonry-grid"></div>
+      </section>
+
+      <!-- ==================== SECTION D: COACH / ATHLETE ==================== -->
+      <section id="view-people" class="section-view">
+        <div class="section-header">
+          <h2 class="section-title"><span class="accent-dot"></span> Tim Pelatih & Daftar Atlet</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-glass btn-sm" onclick="syncAllData(true)">🔄 Refresh</button>
+            <button type="button" id="btn-create-coach-account" class="btn btn-primary" style="display:none;" onclick="openCreateCoachAccountModal()">
+              🔑 + Buat Akun Coach
+            </button>
+            <button type="button" id="btn-add-coach" class="btn btn-orange" style="display:none;" onclick="openCoachModal()">
+              + Tambah Pelatih
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:16px; margin-bottom:22px; display:flex; flex-wrap:wrap; gap:12px;">
+          <input type="text" id="people-search" class="form-control" style="flex:2; min-width:220px;" placeholder="🔍 Cari nama head coach, coach, atlet, atau kelas..." oninput="renderPeopleSection()" />
+          <select id="people-filter" class="form-control" style="flex:1; min-width:180px;" onchange="renderPeopleSection()">
+            <option value="ALL">Semua (Pelatih & Atlet)</option>
+            <option value="COACH_ALL">Semua Pelatih (Head Coach & Coach)</option>
+            <option value="Head Coach">Hanya Head Coach</option>
+            <option value="Coach">Hanya Coach</option>
+            <option value="ATHLETE">Hanya Atlet Siswa</option>
+          </select>
+        </div>
+
+        <div id="coaches-block" style="margin-bottom:30px;">
+          <h3 style="font-size:1.1rem; font-weight:800; color:var(--neon-orange); margin-bottom:14px;">🏅 Jajaran Pelatih (Coaches)</h3>
+          <div id="coaches-grid" class="people-grid"></div>
+        </div>
+
+        <div id="athletes-block">
+          <h3 style="font-size:1.1rem; font-weight:800; color:var(--neon-green); margin-bottom:14px;">⚡ Atlet Terdaftar (SMPN 19 Bogor)</h3>
+          <div id="athletes-grid" class="people-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Image Cropper -->
+  <div id="modal-cropper" class="modal-backdrop">
+    <div class="glass-card-glow modal-box" style="text-align:center;">
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">✂️ Atur Posisi & Potong Foto</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted);">Geser (drag) foto di dalam lingkaran dan atur zoom di bawah ini.</p>
+
+      <div class="cropper-stage" id="cropper-stage">
+        <canvas id="cropper-canvas" width="300" height="300"></canvas>
+      </div>
+
+      <div class="form-group" style="max-width:280px; margin:12px auto;">
+        <label class="form-label" style="text-align:center;">Zoom: <span id="crop-zoom-val">100%</span></label>
+        <input type="range" id="crop-zoom-slider" min="0.5" max="3" step="0.05" value="1" style="width:100%; accent-color:var(--neon-green);" oninput="updateCropperZoom(this.value)" />
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:18px;">
+        <button type="button" class="btn btn-glass" onclick="cancelCropper()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="applyCroppedImage()">Terapkan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Lightbox View Image -->
+  <div id="modal-lightbox" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-lightbox')">
+    <div class="glass-card modal-box" style="max-width:720px; text-align:center; padding:18px;">
+      <img id="lightbox-img" src="" alt="Preview" style="width:100%; max-height:74vh; object-fit:contain; border-radius:12px;" />
+      <p id="lightbox-caption" style="margin-top:12px; font-weight:600; font-size:0.95rem;"></p>
+      <button type="button" class="btn btn-glass btn-sm" style="margin-top:12px;" onclick="closeModal('modal-lightbox')">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Modal 3: Admin Add/Edit News -->
+  <div id="modal-news" class="modal-backdrop">
+    <div class="glass-card-glow modal-box">
+      <h3 id="modal-news-title" style="font-size:1.2rem; font-weight:800; margin-bottom:16px;">Tambah Berita Eskul</h3>
+      <input type="hidden" id="news-edit-id" />
+      <div class="form-group">
+        <label class="form-label">Judul Berita <span class="req">*</span></label>
+        <input type="text" id="news-input-title" class="form-control" placeholder="Judul pengumuman atau berita..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Isi Berita <span class="req">*</span></label>
+        <textarea id="news-input-content" class="form-control" rows="4" placeholder="Tulis detail kegiatan, jadwal latihan, atau prestasi..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Upload Foto Berita (Otomatis ke Google Drive)</label>
+        <input type="file" id="news-input-photo-file" class="form-control" accept="image/*" />
+        <input type="text" id="news-input-photo-url" class="form-control" style="margin-top:8px;" placeholder="Atau tempel URL gambar (https://...)" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Link Video YouTube / MP4 (Opsional)</label>
+        <input type="text" id="news-input-video" class="form-control" placeholder="Contoh: https://www.youtube.com/watch?v=..." />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button type="button" class="btn btn-glass" onclick="closeModal('modal-news')">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveNews()">Simpan Berita</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Admin Add/Edit Gallery -->
+  <div id="modal-gallery" class="modal-backdrop">
+    <div class="glass-card-glow modal-box">
+      <h3 id="modal-gallery-title" style="font-size:1.2rem; font-weight:800; margin-bottom:16px;">Tambah Foto Galeri</h3>
+      <input type="hidden" id="gallery-edit-id" />
+      <div class="form-group" id="gallery-upload-group">
+        <label class="form-label">Pilih File Foto (Otomatis ke Google Drive) <span class="req">*</span></label>
+        <input type="file" id="gallery-input-file" class="form-control" accept="image/*" />
+        <input type="text" id="gallery-input-url" class="form-control" style="margin-top:8px;" placeholder="Atau tempel URL foto (https://...)" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Keterangan / Caption Foto <span class="req">*</span></label>
+        <input type="text" id="gallery-input-caption" class="form-control" placeholder="Contoh: Latihan Sprint 100m di Stadion Pajajaran" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button type="button" class="btn btn-glass" onclick="closeModal('modal-gallery')">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveGalleryItem()">Simpan Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Admin Add/Edit Coach Profile Card -->
+  <div id="modal-coach" class="modal-backdrop">
+    <div class="glass-card-glow modal-box">
+      <h3 id="modal-coach-title" style="font-size:1.2rem; font-weight:800; margin-bottom:16px;">Tambah Data Pelatih</h3>
+      <input type="hidden" id="coach-edit-id" />
+      <input type="hidden" id="coach-cropped-data" />
+
+      <div style="text-align:center; margin-bottom:16px;">
+        <img id="coach-preview-avatar" src="" alt="Preview Pelatih" style="width:92px; height:92px; border-radius:50%; object-fit:cover; border:2px solid var(--neon-orange); background:#0f1f3d; margin-bottom:8px;" />
+        <input type="file" id="coach-input-file" accept="image/*" style="display:none;" onchange="openCropperFromFile(event, 'coach')" />
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('coach-input-file').click()">
+            📤 Pilih & Crop Foto
+          </button>
+          <button type="button" class="btn btn-glass btn-sm" onclick="openCropperForExistingCoach()">
+            ✂️ Atur Posisi
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nama Lengkap Pelatih <span class="req">*</span></label>
+        <input type="text" id="coach-input-name" class="form-control" placeholder="Nama lengkap & gelar..." />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Status / Jabatan Pelatih <span class="req">*</span></label>
+        <select id="coach-input-role" class="form-control">
+          <option value="Head Coach">Head Coach</option>
+          <option value="Coach">Coach</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Keterangan / Bio Singkat</label>
+        <input type="text" id="coach-input-bio" class="form-control" placeholder="Contoh: Head Coach Eskul Atletik • SMPN 19 Bogor" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Atau Tempel URL Foto (Opsional)</label>
+        <input type="text" id="coach-input-url" class="form-control" placeholder="https://..." oninput="syncCoachUrlPreview(this.value)" />
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button type="button" class="btn btn-glass" onclick="closeModal('modal-coach')">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveCoach()">Simpan Pelatih</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Admin Create Coach Login Account -->
+  <div id="modal-coach-account" class="modal-backdrop">
+    <div class="glass-card-glow modal-box">
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">🔑 Buat Akun Login Coach</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px;">
+        Akun Coach memiliki hak akses pengguna seperti atlet biasa (Profil, BMI/TDEE, News, Komentar, Gallery, dan Direktori).
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Pilih Nama Coach (Atau Ketik Manual) <span class="req">*</span></label>
+        <select id="coach-acc-select" class="form-control" style="margin-bottom:8px;" onchange="fillCoachNameFromSelect(this.value)">
+          <option value="">-- Pilih dari Daftar Pelatih --</option>
+        </select>
+        <input type="text" id="coach-acc-fullname" class="form-control" placeholder="Nama Lengkap Coach..." />
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Jenis Kelamin <span class="req">*</span></label>
+          <select id="coach-acc-gender" class="form-control">
+            <option value="Laki-Laki">Laki-Laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal Lahir <span class="req">*</span></label>
+          <input type="date" id="coach-acc-dob" class="form-control" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Username Login Coach <span class="req">*</span></label>
+          <input type="text" id="coach-acc-username" class="form-control" placeholder="Contoh: coach_alviko" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password Login Coach <span class="req">*</span></label>
+          <div class="password-wrapper">
+            <input type="password" id="coach-acc-password" class="form-control" placeholder="Masukkan password..." />
+            <button type="button" class="toggle-pwd" onclick="togglePassword('coach-acc-password', this)">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button type="button" class="btn btn-glass" onclick="closeModal('modal-coach-account')">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="submitCreateCoachAccount()">Buat Akun Coach</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Detail Pop-Up Coach & Athlete -->
+  <div id="modal-person-detail" class="modal-backdrop" onclick="if(event.target===this) closeModal('modal-person-detail')">
+    <div class="glass-card-glow modal-box" style="max-width:460px; text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <span id="person-detail-badge" class="badge-role badge-athlete">ATLET</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="closeModal('modal-person-detail')">✕ Close</button>
+      </div>
+
+      <div class="person-zoom-stage" id="person-zoom-stage" title="Gunakan tombol zoom, scroll mouse, atau double-click untuk perbesar foto">
+        <img id="person-detail-avatar" src="" alt="Foto Profil" />
+      </div>
+
+      <div class="person-zoom-controls">
+        <button type="button" class="btn btn-glass btn-sm" onclick="adjustPersonZoom(-0.35)" title="Perkecil Foto">➖ Zoom Out</button>
+        <input type="range" id="person-zoom-slider" min="1" max="3.5" step="0.05" value="1"
+          style="width:110px; accent-color:var(--neon-green);"
+          oninput="setPersonZoom(parseFloat(this.value))" />
+        <button type="button" class="btn btn-glass btn-sm" onclick="adjustPersonZoom(0.35)" title="Perbesar Foto">➕ Zoom In</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="resetPersonZoom()" title="Reset Ukuran Foto"><span id="person-zoom-pct">100%</span></button>
+      </div>
+
+      <div id="person-detail-fields" class="person-detail-grid"></div>
+
+      <div style="margin-top:20px;">
+        <button type="button" class="btn btn-glass" style="width:100%;" onclick="closeModal('modal-person-detail')">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== KONFIGURASI BACKEND GOOGLE APPS SCRIPT ====================
+    // Ganti URL di bawah ini dengan URL Web App Google Apps Script Anda (/exec)
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyth9OR6vc_gMmebbf_Yrp-GyPk9l9xhcVCcWbre3IJ7uDYArgnldtB5oUzb7_ni2GakA/exec";
+
+    const SESSION_KEY = 'eskul_atletik_ghpages_session_v1';
+    const urlParams = new URLSearchParams(window.location.search);
+    const INITIAL_NEWS_ID = urlParams.get('newsId') || "";
+    const WEB_APP_URL = window.location.origin + window.location.pathname;
+
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#0f2342"/>
+        <circle cx="60" cy="44" r="22" fill="#39ff14" opacity="0.85"/>
+        <path d="M22 108 C22 80, 98 80, 98 108" fill="#39ff14" opacity="0.85"/>
+      </svg>
+    `);
+
+    let appState = { users: [], news: [], gallery: [], coaches: [], spreadsheetUrl: '', webAppUrl: '' };
+    let currentUser = null;
+    let activeNewsId = null;
+
+    function setLoading(show, text = 'Menyinkronkan data...') {
+      const loader = document.getElementById('global-loader');
+      document.getElementById('loader-text').textContent = text;
+      loader.classList.toggle('active', show);
+    }
+
+    // ==================== KONEKSI API VIA FETCH KE GOOGLE APPS SCRIPT ====================
+    async function callGas(fnName, ...args) {
+      if (!GAS_API_URL || GAS_API_URL.includes("TEMPEL_ID_DEPLOYMENT_ANDA")) {
+        throw new Error("URL GAS_API_URL belum diisi pada file index.html.");
+      }
+
+      const response = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: fnName, args: args })
+      });
+
+      if (!response.ok) {
+        throw new Error('Gagal terhubung ke server API (' + response.status + ')');
+      }
+
+      const data = await response.json();
+      if (data && data.success === false && !data.user && fnName !== 'apiLogin' && fnName !== 'apiRegister') {
+        throw new Error(data.message || 'Terjadi kesalahan pada server.');
+      }
+      return data;
+    }
+
+    async function syncAllData(showToastMsg = false) {
+      setLoading(true, 'Memuat data terbaru...');
+      try {
+        const requesterId = currentUser ? currentUser.id : '';
+        const bundle = await callGas('apiGetInitialBundle', requesterId);
+        appState = bundle;
+
+        const sheetSlot = document.getElementById('admin-sheet-slot');
+        if (currentUser && currentUser.role === 'admin' && bundle.spreadsheetUrl) {
+          sheetSlot.innerHTML = `<a href="${escapeHtml(bundle.spreadsheetUrl)}" target="_blank" class="btn btn-glass btn-sm" style="margin-left:6px;" title="Buka Google Spreadsheet">📊 Database Sheets</a>`;
+        } else {
+          sheetSlot.innerHTML = '';
+        }
+
+        if (currentUser) {
+          const updatedUser = appState.users.find(u => u.id === currentUser.id);
+          if (updatedUser) {
+            currentUser = updatedUser;
+            saveSessionToStorage(currentUser);
+          }
+
+          if (INITIAL_NEWS_ID && !window.__deepLinkHandled) {
+            window.__deepLinkHandled = true;
+            const targetExists = (appState.news || []).some(n => String(n.id) === String(INITIAL_NEWS_ID));
+            if (targetExists) {
+              activeNewsId = INITIAL_NEWS_ID;
+              navigateTo('news');
+            } else {
+              renderActiveSection();
+            }
+          } else {
+            renderActiveSection();
+          }
+        }
+        if (showToastMsg) showToast('Data berhasil diperbarui!', 'success');
+      } catch (err) {
+        showToast('Gagal memuat data: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function saveSessionToStorage(userObj) {
+      if (localStorage.getItem(SESSION_KEY)) localStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
+      else if (sessionStorage.getItem(SESSION_KEY)) sessionStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const icons = { success: '✅', warning: '⚠️', error: '🚫', info: 'ℹ️' };
+      toast.innerHTML = `<span style="font-size:1.2rem;">${icons[type] || '🔔'}</span><div style="flex:1;">${message}</div>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = 'fadeOut 0.35s ease forwards';
+        setTimeout(() => toast.remove(), 350);
+      }, 3600);
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.style.color = 'var(--neon-green)';
+      } else {
+        input.type = 'password';
+        btn.style.color = 'var(--text-muted)';
+      }
+    }
+
+    function switchAuthPage(target) {
+      document.getElementById('login-card').style.display = target === 'login' ? 'block' : 'none';
+      document.getElementById('register-card').style.display = target === 'register' ? 'block' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      ['login-username', 'login-password'].forEach(id => {
+        document.getElementById(id).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); handleLogin(); }
+        });
+      });
+
+      initPersonZoomHandlers();
+
+      const savedRaw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+      if (savedRaw) {
+        try {
+          currentUser = JSON.parse(savedRaw);
+          enterApp();
+          await syncAllData(false);
+        } catch (e) {
+          localStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      } else if (INITIAL_NEWS_ID) {
+        showToast('Silakan login terlebih dahulu untuk membaca berita yang dibagikan.', 'info');
+      }
+    });
+
+    function calculateAgeFromDOB(dobString) {
+      if (!dobString) return null;
+      const dob = new Date(dobString);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      return age >= 0 ? age : 0;
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const remember = document.getElementById('login-remember').checked;
+
+      if (!username || !password) {
+        showToast('Harap isi Username dan Password terlebih dahulu.', 'warning');
+        return;
+      }
+
+      setLoading(true, 'Memverifikasi akun...');
+      try {
+        const res = await callGas('apiLogin', username, password);
+        if (!res.success) {
+          showToast(res.message, 'error');
+          setLoading(false);
+          return;
+        }
+
+        currentUser = res.user;
+        if (remember) localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+        else sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+
+        showToast(`Selamat datang, ${currentUser.fullName}!`, 'success');
+        enterApp();
+        await syncAllData(false);
+      } catch (err) {
+        setLoading(false);
+        showToast('Terjadi kesalahan login: ' + err.message, 'error');
+      }
+    }
+
+    async function handleRegister() {
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const kelas = document.getElementById('reg-kelas').value.trim();
+      const gender = document.getElementById('reg-gender').value;
+      const dob = document.getElementById('reg-dob').value;
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const height = document.getElementById('reg-height').value ? parseFloat(document.getElementById('reg-height').value) : null;
+      const weight = document.getElementById('reg-weight').value ? parseFloat(document.getElementById('reg-weight').value) : null;
+      const activity = document.getElementById('reg-activity').value || '';
+
+      if (!fullName || !kelas || !gender || !dob || !username || !password) {
+        showToast('Semua kolom bertanda bintang (*) wajib diisi!', 'warning');
+        return;
+      }
+      if (/\s/.test(username)) {
+        showToast('Username tidak boleh mengandung spasi.', 'warning');
+        return;
+      }
+
+      setLoading(true, 'Mendaftarkan akun baru...');
+      try {
+        const res = await callGas('apiRegister', {
+          role: 'athlete', fullName, kelas, gender, dob, username, password,
+          age: calculateAgeFromDOB(dob), height, weight, activity
+        });
+        if (!res.success) {
+          showToast(res.message, 'error');
+          return;
+        }
+
+        showToast('Akun berhasil dibuat! Silakan login.', 'success');
+        document.getElementById('login-username').value = username;
+        document.getElementById('login-password').value = '';
+        switchAuthPage('login');
+      } catch (err) {
+        showToast('Gagal mendaftar: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      activeNewsId = null;
+      document.getElementById('admin-sheet-slot').innerHTML = '';
+      document.getElementById('app-shell').style.display = 'none';
+      document.getElementById('auth-view').style.display = 'flex';
+      document.getElementById('login-password').value = '';
+      showToast('Anda telah berhasil logout.', 'info');
+    }
+
+    function enterApp() {
+      document.getElementById('auth-view').style.display = 'none';
+      document.getElementById('app-shell').style.display = 'block';
+
+      const isAdmin = currentUser.role === 'admin';
+      document.getElementById('btn-add-news').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btn-add-gallery').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btn-add-coach').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btn-create-coach-account').style.display = isAdmin ? 'inline-flex' : 'none';
+
+      if (!isAdmin) document.getElementById('admin-sheet-slot').innerHTML = '';
+
+      handleResizeUI();
+      window.addEventListener('resize', handleResizeUI);
+      navigateTo('profil');
+    }
+
+    function handleResizeUI() {
+      document.querySelector('.mobile-only-logout').style.display = window.innerWidth <= 820 ? 'inline-flex' : 'none';
+    }
+
+    let currentActiveNav = 'profil';
+    function navigateTo(sectionName) {
+      currentActiveNav = sectionName;
+      document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`view-${sectionName}`).classList.add('active');
+      document.querySelectorAll('.nav-item, .bottom-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === sectionName);
+      });
+      renderActiveSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderActiveSection() {
+      if (currentActiveNav === 'profil') renderProfilePage();
+      if (currentActiveNav === 'news') {
+        if (activeNewsId) openNewsDetail(activeNewsId);
+        else renderNewsFeed();
+      }
+      if (currentActiveNav === 'gallery') renderGallery();
+      if (currentActiveNav === 'people') renderPeopleSection();
+    }
+
+    function renderProfilePage() {
+      document.getElementById('profile-greeting').textContent = `Halo, ${currentUser.fullName}!`;
+      document.getElementById('profile-avatar-display').src = currentUser.avatar || DEFAULT_AVATAR;
+
+      const roleBadge = document.getElementById('profile-role-badge');
+      const kelasBadge = document.getElementById('profile-kelas-badge');
+
+      if (currentUser.role === 'admin') {
+        roleBadge.textContent = 'HEAD COACH';
+        roleBadge.className = 'badge-role badge-admin';
+        kelasBadge.textContent = 'Jabatan: Head Coach';
+      } else if (currentUser.role === 'coach') {
+        roleBadge.textContent = 'COACH';
+        roleBadge.className = 'badge-role badge-coach';
+        kelasBadge.textContent = 'Tim Pelatih SMPN 19 Bogor';
+      } else {
+        roleBadge.textContent = 'ATLET ESKUL';
+        roleBadge.className = 'badge-role badge-athlete';
+        kelasBadge.textContent = `Kelas: ${currentUser.kelas}`;
+      }
+
+      document.getElementById('profile-meta-info').textContent =
+        `Username: @${currentUser.username} • Jenis Kelamin: ${currentUser.gender} • Tgl Lahir: ${currentUser.dob || '-'}`;
+
+      const ageVal = currentUser.age !== null && currentUser.age !== undefined
+        ? currentUser.age
+        : calculateAgeFromDOB(currentUser.dob);
+
+      document.getElementById('edit-age').value = ageVal || '';
+      document.getElementById('edit-height').value = currentUser.height || '';
+      document.getElementById('edit-weight').value = currentUser.weight || '';
+      document.getElementById('edit-activity').value = currentUser.activity || '';
+
+      liveRecalculateBodyStats();
+    }
+
+    function liveRecalculateBodyStats() {
+      const age = parseFloat(document.getElementById('edit-age').value);
+      const height = parseFloat(document.getElementById('edit-height').value);
+      const weight = parseFloat(document.getElementById('edit-weight').value);
+      const activity = parseFloat(document.getElementById('edit-activity').value);
+      const gender = currentUser.gender;
+
+      const bmiBarScoreEl = document.getElementById('bmi-bar-score');
+      const bmiBarStatusEl = document.getElementById('bmi-bar-status');
+      const needleEl = document.getElementById('bmi-spectrum-needle');
+      const tdeeScoreEl = document.getElementById('stat-tdee-score');
+      const bmrSubEl = document.getElementById('stat-bmr-sub');
+      const anthroEl = document.getElementById('stat-anthro-summary');
+      const ageGenderEl = document.getElementById('stat-age-gender');
+
+      anthroEl.textContent = `${height || '-'} cm / ${weight || '-'} kg`;
+      ageGenderEl.textContent = `Umur: ${age || '-'} thn • ${gender}`;
+
+      if (height > 0 && weight > 0) {
+        const heightM = height / 100;
+        const bmi = weight / (heightM * heightM);
+        bmiBarScoreEl.textContent = bmi.toFixed(1);
+
+        let statusText = '';
+        let color = '#10d473';
+        if (bmi < 18.5) { statusText = 'Status: Kurus (Underweight)'; color = '#48a9fe'; }
+        else if (bmi < 25) { statusText = 'Status: Ideal'; color = '#10d473'; }
+        else if (bmi < 30) { statusText = 'Status: Berlebih (Overweight)'; color = '#eab308'; }
+        else { statusText = 'Status: Obesitas'; color = '#ef4444'; }
+
+        bmiBarScoreEl.style.color = color;
+        bmiBarStatusEl.textContent = statusText;
+
+        const clamped = Math.min(Math.max(bmi, 14.0), 34.0);
+        const percent = ((clamped - 14.0) / (34.0 - 14.0)) * 100;
+        needleEl.style.left = `${percent}%`;
+      } else {
+        bmiBarScoreEl.textContent = '-';
+        bmiBarScoreEl.style.color = '#94a3b8';
+        bmiBarStatusEl.textContent = 'Status: Isi Tinggi & Berat Badan';
+        needleEl.style.left = '50%';
+      }
+
+      if (height > 0 && weight > 0 && age > 0 && activity > 0 && gender) {
+        let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+        bmr += (gender === 'Laki-Laki') ? 5 : -161;
+        const tdee = Math.round(bmr * activity);
+
+        tdeeScoreEl.textContent = `${tdee.toLocaleString('id-ID')} kkal`;
+        bmrSubEl.textContent = `BMR Basal: ${Math.round(bmr).toLocaleString('id-ID')} kkal/hari`;
+      } else {
+        tdeeScoreEl.textContent = '-';
+        bmrSubEl.textContent = 'Lengkapi Umur, TB, BB & Aktivitas';
+      }
+    }
+
+    async function saveProfilePhysicalData() {
+      const age = parseFloat(document.getElementById('edit-age').value) || null;
+      const height = parseFloat(document.getElementById('edit-height').value) || null;
+      const weight = parseFloat(document.getElementById('edit-weight').value) || null;
+      const activity = document.getElementById('edit-activity').value;
+
+      setLoading(true, 'Memperbarui data profil...');
+      try {
+        const res = await callGas('apiUpdateUserProfile', currentUser.id, { age, height, weight, activity });
+        if (res.success) {
+          currentUser.age = age;
+          currentUser.height = height;
+          currentUser.weight = weight;
+          currentUser.activity = activity;
+          saveSessionToStorage(currentUser);
+          showToast('Data fisik, BMI, dan TDEE berhasil di-update!', 'success');
+          liveRecalculateBodyStats();
+        }
+      } catch (err) {
+        showToast('Gagal meng-update data: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    let cropImg = new Image();
+    let cropTargetMode = 'profile';
+    let cropRawSource = '';
+    let cropState = { x: 0, y: 0, scale: 1, dragging: false, startX: 0, startY: 0 };
+
+    function openCropperFromFile(event, targetMode = 'profile') {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      cropTargetMode = targetMode;
+      if (targetMode === 'coach') closeModal('modal-coach');
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        event.target.value = '';
+        loadImageToCropper(e.target.result, targetMode);
+      };
+      reader.onerror = () => {
+        event.target.value = '';
+        if (targetMode === 'coach') openModal('modal-coach');
+        showToast('Gagal membaca file gambar dari perangkat.', 'error');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openCropperForExistingProfile() {
+      if (!currentUser.avatar) {
+        showToast('Belum ada foto profil. Silakan upload foto terlebih dahulu.', 'warning');
+        return;
+      }
+      if (!currentUser.avatar.startsWith('data:image')) {
+        showToast('Untuk mengatur ulang posisi foto lama, silakan klik Upload / Ganti Foto.', 'info');
+        return;
+      }
+      loadImageToCropper(currentUser.avatar, 'profile');
+    }
+
+    function openCropperForExistingCoach() {
+      const currentSrc = document.getElementById('coach-cropped-data').value || document.getElementById('coach-input-url').value.trim();
+      if (!currentSrc) {
+        showToast('Pilih foto terlebih dahulu menggunakan tombol Pilih & Crop Foto.', 'warning');
+        return;
+      }
+      if (!currentSrc.startsWith('data:image')) {
+        showToast('Foto yang sudah tersimpan di server tidak bisa di-crop ulang langsung. Silakan klik Pilih & Crop Foto dari perangkat.', 'warning');
+        return;
+      }
+      closeModal('modal-coach');
+      loadImageToCropper(currentSrc, 'coach');
+    }
+
+    function loadImageToCropper(src, targetMode = 'profile') {
+      cropTargetMode = targetMode;
+      cropRawSource = src;
+      cropImg = new Image();
+      if (!src.startsWith('data:')) cropImg.crossOrigin = 'anonymous';
+      cropImg.onload = () => {
+        const canvas = document.getElementById('cropper-canvas');
+        const minSide = Math.min(cropImg.width, cropImg.height);
+        const initialScale = canvas.width / minSide;
+        cropState = {
+          scale: initialScale,
+          x: (canvas.width - cropImg.width * initialScale) / 2,
+          y: (canvas.height - cropImg.height * initialScale) / 2,
+          dragging: false, startX: 0, startY: 0
+        };
+        document.getElementById('crop-zoom-slider').min = (initialScale * 0.6).toFixed(2);
+        document.getElementById('crop-zoom-slider').max = (initialScale * 3).toFixed(2);
+        document.getElementById('crop-zoom-slider').step = '0.02';
+        document.getElementById('crop-zoom-slider').value = initialScale;
+        document.getElementById('crop-zoom-val').textContent = '100%';
+        drawCropperCanvas();
+        requestAnimationFrame(() => openModal('modal-cropper'));
+      };
+      cropImg.onerror = () => {
+        if (targetMode === 'coach') openModal('modal-coach');
+        showToast('Gagal memuat gambar untuk dipotong. Silakan pilih file dari perangkat.', 'error');
+      };
+      cropImg.src = src;
+    }
+
+    function cancelCropper() {
+      closeModal('modal-cropper');
+      if (cropTargetMode === 'coach') requestAnimationFrame(() => openModal('modal-coach'));
+    }
+
+    function drawCropperCanvas() {
+      const canvas = document.getElementById('cropper-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(cropImg, cropState.x, cropState.y, cropImg.width * cropState.scale, cropImg.height * cropState.scale);
+    }
+
+    function updateCropperZoom(newScale) {
+      const canvas = document.getElementById('cropper-canvas');
+      const oldScale = cropState.scale;
+      const ratio = parseFloat(newScale) / oldScale;
+      const cx = canvas.width / 2, cy = canvas.height / 2;
+      cropState.x = cx - (cx - cropState.x) * ratio;
+      cropState.y = cy - (cy - cropState.y) * ratio;
+      cropState.scale = parseFloat(newScale);
+
+      const baseScale = parseFloat(document.getElementById('crop-zoom-slider').min) / 0.6;
+      document.getElementById('crop-zoom-val').textContent = Math.round((cropState.scale / baseScale) * 100) + '%';
+      drawCropperCanvas();
+    }
+
+    const stage = document.getElementById('cropper-stage');
+    stage.addEventListener('mousedown', (e) => {
+      cropState.dragging = true;
+      cropState.startX = e.clientX - cropState.x;
+      cropState.startY = e.clientY - cropState.y;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!cropState.dragging) return;
+      cropState.x = e.clientX - cropState.startX;
+      cropState.y = e.clientY - cropState.startY;
+      drawCropperCanvas();
+    });
+    window.addEventListener('mouseup', () => { cropState.dragging = false; });
+
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        cropState.dragging = true;
+        cropState.startX = e.touches[0].clientX - cropState.x;
+        cropState.startY = e.touches[0].clientY - cropState.y;
+      }
+    });
+    stage.addEventListener('touchmove', (e) => {
+      if (!cropState.dragging || e.touches.length !== 1) return;
+      e.preventDefault();
+      cropState.x = e.touches[0].clientX - cropState.startX;
+      cropState.y = e.touches[0].clientY - cropState.startY;
+      drawCropperCanvas();
+    });
+    stage.addEventListener('touchend', () => { cropState.dragging = false; });
+
+    async function applyCroppedImage() {
+      const canvas = document.getElementById('cropper-canvas');
+      let dataUrl = '';
+      try { dataUrl = canvas.toDataURL('image/jpeg', 0.85); } catch (e) { dataUrl = cropRawSource; }
+
+      closeModal('modal-cropper');
+
+      if (cropTargetMode === 'coach') {
+        document.getElementById('coach-cropped-data').value = dataUrl;
+        document.getElementById('coach-preview-avatar').src = dataUrl;
+        requestAnimationFrame(() => openModal('modal-coach'));
+        showToast('Foto pelatih siap! Klik Simpan Pelatih untuk menyimpan ke database.', 'success');
+        return;
+      }
+
+      setLoading(true, 'Menyimpan foto profil...');
+      try {
+        const res = await callGas('apiUpdateUserProfile', currentUser.id, { avatar: dataUrl });
+        if (res.success) {
+          currentUser.avatar = res.avatarUrl;
+          saveSessionToStorage(currentUser);
+          document.getElementById('profile-avatar-display').src = res.avatarUrl;
+          showToast('Foto profil berhasil diperbarui!', 'success');
+          await syncAllData(false);
+        }
+      } catch (err) {
+        showToast('Gagal menyimpan foto: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function viewFullAvatar() {
+      const src = currentUser.avatar || DEFAULT_AVATAR;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = `Foto Profil — ${currentUser.fullName}`;
+      openModal('modal-lightbox');
+    }
+
+    async function removeAvatar() {
+      if (!currentUser.avatar) {
+        showToast('Tidak ada foto profil yang terpasang.', 'info');
+        return;
+      }
+      setLoading(true, 'Menghapus foto profil...');
+      try {
+        const res = await callGas('apiUpdateUserProfile', currentUser.id, { avatar: '' });
+        if (res.success) {
+          currentUser.avatar = '';
+          saveSessionToStorage(currentUser);
+          document.getElementById('profile-avatar-display').src = DEFAULT_AVATAR;
+          showToast('Foto profil berhasil dihapus.', 'info');
+          await syncAllData(false);
+        }
+      } catch (err) {
+        showToast('Gagal menghapus foto: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    const BANNED_ROOT_WORDS = [
+      'anjing', 'anjir', 'anjay', 'babi', 'monyet', 'kunyuk', 'bajingan', 'bangsat',
+      'keparat', 'kampret', 'brengsek', 'tai', 'taik', 'kontol', 'memek', 'jembut',
+      'ngentot', 'entot', 'pepek', 'perek', 'lonte', 'pelacur', 'sundal', 'goblok',
+      'goblog', 'tolol', 'bego', 'idiot', 'dungu', 'sarap', 'sinting', 'setan', 'iblis',
+      'laknat', 'pecundang', 'bencong', 'banci', 'homo', 'lesbi',
+      'jancok', 'jancuk', 'cok', 'cuk', 'dancok', 'matamu', 'ndasmu', 'raimu',
+      'asu', 'kirek', 'gathel', 'gatel', 'tempek', 'itil', 'picek', 'budeg', 'pekok',
+      'gendeng', 'kemplu', 'sontoloyo', 'wedus',
+      'anying', 'aing', 'sia', 'kehed', 'bagong', 'jurig', 'koplok',
+      'belegug', 'boloho', 'gejul', 'siah', 'kanjut', 'heunceut', 'momok',
+      'fuck', 'fucker', 'fucking', 'shit', 'bullshit', 'bitch', 'asshole', 'bastard',
+      'dick', 'cock', 'pussy', 'cunt', 'whore', 'slut', 'nigger', 'nigga', 'faggot',
+      'retard', 'motherfucker', 'wtf', 'stfu', 'puta', 'puto', 'mierda', 'cabron',
+      'pendejo', 'kurwa', 'blyat', 'suka', 'scheisse', 'merde', 'connard', 'kuso',
+      'yarou', 'shibal', 'ssibal', 'gaesaekki', 'cao', 'shabi',
+      'kafir', 'cina', 'pribumi', 'yahudi', 'teroris', 'komunis', 'pki'
+    ];
+
+    function normalizeLeetSpeak(str) {
+      return str.toLowerCase()
+        .replace(/0/g, 'o').replace(/1/g, 'i').replace(/!/g, 'i')
+        .replace(/3/g, 'e').replace(/4/g, 'a').replace(/@/g, 'a')
+        .replace(/5/g, 's').replace(/\$/g, 's').replace(/7/g, 't')
+        .replace(/8/g, 'b').replace(/9/g, 'g').replace(/[^a-z\s]/g, '');
+    }
+
+    function filterAndCensorComment(rawText) {
+      let hasViolation = false;
+      const tokens = rawText.split(/(\s+)/);
+      const processedTokens = tokens.map(token => {
+        if (/^\s+$/.test(token)) return token;
+        const normalized = normalizeLeetSpeak(token);
+        const collapsed = normalized.replace(/(.)\1+/g, '$1');
+        const isProfane = BANNED_ROOT_WORDS.some(badWord => {
+          if (badWord.length <= 3) return normalized === badWord || collapsed === badWord;
+          return normalized.includes(badWord) || collapsed.includes(badWord);
+        });
+        if (isProfane) {
+          hasViolation = true;
+          return '*'.repeat(Math.max(token.length, 4));
+        }
+        return token;
+      });
+      return { cleanedText: processedTokens.join(''), hasViolation };
+    }
+
+    function renderNewsFeed() {
+      const list = appState.news || [];
+      const grid = document.getElementById('news-list-grid');
+      const isAdmin = currentUser.role === 'admin';
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="glass-card" style="padding:30px; text-align:center; grid-column:1/-1;">Belum ada berita eskul yang dipublikasikan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const dateStr = new Date(item.createdAt).toLocaleDateString('id-ID', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
+        const mediaHtml = item.image
+          ? `<img src="${item.image}" class="news-media" alt="${escapeHtml(item.title)}" />`
+          : `<div class="news-media" style="display:flex; align-items:center; justify-content:center; font-size:2.5rem;">🏃♂️</div>`;
+
+        const adminBtns = isAdmin ? `
+          <div style="display:flex; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
+            <button type="button" class="btn btn-glass btn-sm" style="flex:1;" onclick="event.stopPropagation(); openNewsModal('${item.id}')">✏️ Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" style="flex:1;" onclick="event.stopPropagation(); deleteNews('${item.id}')">🗑️ Hapus</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="glass-card news-card" style="cursor:pointer;" onclick="openNewsDetail('${item.id}')">
+            ${mediaHtml}
+            <div class="news-body">
+              <div class="news-meta">📅 ${dateStr} • 💬 ${(item.comments || []).length} Komentar</div>
+              <h3 class="news-title">${escapeHtml(item.title)}</h3>
+              <p class="news-excerpt">${escapeHtml(item.content.substring(0, 125))}${item.content.length > 125 ? '...' : ''}</p>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%;">Baca Selengkapnya & Komentar</button>
+              ${adminBtns}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNewsModal(editId = null) {
+      document.getElementById('news-edit-id').value = editId || '';
+      document.getElementById('news-input-photo-file').value = '';
+
+      if (editId) {
+        const item = appState.news.find(n => n.id === editId);
+        if (!item) return;
+        document.getElementById('modal-news-title').textContent = 'Edit Berita Eskul';
+        document.getElementById('news-input-title').value = item.title;
+        document.getElementById('news-input-content').value = item.content;
+        document.getElementById('news-input-photo-url').value = item.image || '';
+        document.getElementById('news-input-video').value = item.video || '';
+      } else {
+        document.getElementById('modal-news-title').textContent = 'Tambah Berita Eskul';
+        document.getElementById('news-input-title').value = '';
+        document.getElementById('news-input-content').value = '';
+        document.getElementById('news-input-photo-url').value = '';
+        document.getElementById('news-input-video').value = '';
+      }
+      openModal('modal-news');
+    }
+
+    function saveNews() {
+      const editId = document.getElementById('news-edit-id').value;
+      const title = document.getElementById('news-input-title').value.trim();
+      const content = document.getElementById('news-input-content').value.trim();
+      const photoUrl = document.getElementById('news-input-photo-url').value.trim();
+      const videoUrl = document.getElementById('news-input-video').value.trim();
+      const fileInput = document.getElementById('news-input-photo-file');
+
+      if (!title || !content) {
+        showToast('Judul dan Isi Berita wajib diisi!', 'warning');
+        return;
+      }
+
+      const sendToServer = async (finalImage) => {
+        closeModal('modal-news');
+        setLoading(true, 'Menyimpan berita...');
+        try {
+          await callGas('apiSaveNews', {
+            id: editId || null, title, content, image: finalImage, video: videoUrl, author: currentUser.fullName
+          });
+          showToast(editId ? 'Berita diperbarui!' : 'Berita baru diterbitkan!', 'success');
+          await syncAllData(false);
+        } catch (err) {
+          showToast('Gagal menyimpan berita: ' + err.message, 'error');
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => sendToServer(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        sendToServer(photoUrl);
+      }
+    }
+
+    async function deleteNews(id) {
+      if (!confirm('Hapus berita ini secara permanen?')) return;
+      setLoading(true, 'Menghapus berita...');
+      try {
+        await callGas('apiDeleteNews', id);
+        showToast('Berita berhasil dihapus.', 'info');
+        await syncAllData(false);
+      } catch (err) {
+        showToast('Gagal menghapus: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function formatVideoEmbed(url) {
+      if (!url) return '';
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `<div style="margin:18px 0; border-radius:14px; overflow:hidden; aspect-ratio:16/9;">
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/${ytMatch[1]}" frameborder="0" allowfullscreen></iframe>
+        </div>`;
+      }
+      return `<video controls src="${escapeHtml(url)}" style="width:100%; border-radius:14px; margin:18px 0; max-height:420px;"></video>`;
+    }
+
+    function openNewsDetail(id) {
+      activeNewsId = id;
+      const item = appState.news.find(n => n.id === id);
+      if (!item) return;
+
+      document.getElementById('news-feed-container').style.display = 'none';
+      document.getElementById('news-detail-container').style.display = 'block';
+
+      const dateStr = new Date(item.createdAt).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' });
+
+      document.getElementById('news-detail-content').innerHTML = `
+        <div class="news-meta">📅 ${dateStr} • Oleh: ${escapeHtml(item.author)}</div>
+        <h2 style="font-size:1.6rem; font-weight:800; margin-bottom:16px; line-height:1.3;">${escapeHtml(item.title)}</h2>
+        ${item.image ? `<img src="${item.image}" style="width:100%; max-height:420px; object-fit:cover; border-radius:14px; margin-bottom:18px;" />` : ''}
+        ${formatVideoEmbed(item.video)}
+        <div style="font-size:0.98rem; line-height:1.75; color:#e2e8f0; white-space:pre-line;">${escapeHtml(item.content)}</div>
+
+        <div class="news-share-bar">
+          <span style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">Bagikan berita & prestasi ini ke grup atau kontak:</span>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareNewsToWhatsApp('${item.id}')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            Bagikan ke WhatsApp
+          </button>
+        </div>
+      `;
+
+      renderComments();
+    }
+
+    function shareNewsToWhatsApp(newsId) {
+      const item = (appState.news || []).find(n => String(n.id) === String(newsId));
+      if (!item) return;
+
+      const shareLink = `${WEB_APP_URL}?newsId=${encodeURIComponent(item.id)}`;
+      const plainContent = String(item.content || '').replace(/<[^>]*>/g, '').trim();
+      const excerpt = plainContent.length > 220 ? plainContent.substring(0, 220) + '...' : plainContent;
+
+      const message =
+        `*${item.title}*\n` +
+        `Oleh: ${item.author || 'Head Coach'}\n\n` +
+        `${excerpt}\n\n` +
+        `Baca selengkapnya di Portal Eskul Atletik SMPN 19 Bogor:\n${shareLink}`;
+
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeNewsDetail() {
+      activeNewsId = null;
+      document.getElementById('news-detail-container').style.display = 'none';
+      document.getElementById('news-feed-container').style.display = 'block';
+    }
+
+    function renderComments() {
+      const item = appState.news.find(n => n.id === activeNewsId);
+      if (!item) return;
+
+      const comments = item.comments || [];
+      const container = document.getElementById('comments-list');
+
+      if (comments.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; text-align:center; padding:16px;">Belum ada komentar. Jadilah yang pertama berkomentar!</p>`;
+        return;
+      }
+
+      const isAdmin = currentUser.role === 'admin';
+      const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+
+      container.innerHTML = comments.map(c => {
+        const elapsedMs = Date.now() - new Date(c.createdAt).getTime();
+        const isOwner = c.userId === currentUser.id;
+        const canModify = isAdmin || (isOwner && elapsedMs <= FIFTEEN_MINUTES_MS);
+        const remainingMins = Math.max(0, Math.ceil((FIFTEEN_MINUTES_MS - elapsedMs) / 60000));
+
+        const timeLabel = new Date(c.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        const windowHint = isOwner && !isAdmin
+          ? (elapsedMs <= FIFTEEN_MINUTES_MS ? ` • (Sisa waktu edit/hapus: ${remainingMins} mnt)` : ` • (Batas 15 mnt berakhir)`)
+          : '';
+
+        return `
+          <div class="comment-item">
+            <div class="comment-header">
+              <div>
+                <span class="comment-author">${escapeHtml(c.authorName)}</span>
+                <span class="comment-time"> • ${timeLabel}${windowHint}</span>
+              </div>
+              ${canModify ? `
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-glass btn-sm" onclick="editComment('${c.id}')">Edit</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="deleteComment('${c.id}')">Remove</button>
+                </div>
+              ` : ''}
+            </div>
+            <p style="font-size:0.92rem; color:#f1f5f9; line-height:1.5;">${escapeHtml(c.text)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function submitComment() {
+      const input = document.getElementById('new-comment-input');
+      const rawText = input.value.trim();
+      if (!rawText) {
+        showToast('Komentar tidak boleh kosong.', 'warning');
+        return;
+      }
+
+      const { cleanedText, hasViolation } = filterAndCensorComment(rawText);
+      if (hasViolation) {
+        showToast('Peringatan Komentar: Kata kasar/tidak pantas otomatis disensor menjadi tanda bintang (*)!', 'warning');
+      }
+
+      const item = appState.news.find(n => n.id === activeNewsId);
+      if (!item) return;
+
+      const labelTag = currentUser.role === 'coach' ? 'Coach' : (currentUser.role === 'admin' ? 'Head Coach' : currentUser.kelas);
+
+      const updatedComments = [...(item.comments || []), {
+        id: 'cmt-' + Date.now(),
+        userId: currentUser.id,
+        authorName: `${currentUser.fullName} (${labelTag})`,
+        text: cleanedText,
+        createdAt: new Date().toISOString()
+      }];
+
+      setLoading(true, 'Mengirim komentar...');
+      try {
+        await callGas('apiUpdateNewsComments', activeNewsId, updatedComments);
+        item.comments = updatedComments;
+        input.value = '';
+        if (!hasViolation) showToast('Komentar berhasil dikirim!', 'success');
+        renderComments();
+      } catch (err) {
+        showToast('Gagal mengirim komentar: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function editComment(commentId) {
+      const item = appState.news.find(n => n.id === activeNewsId);
+      if (!item) return;
+      const cmt = item.comments.find(c => c.id === commentId);
+      if (!cmt) return;
+
+      const elapsedMs = Date.now() - new Date(cmt.createdAt).getTime();
+      if (currentUser.role !== 'admin' && elapsedMs > 15 * 60 * 1000) {
+        showToast('Batas waktu 15 menit untuk mengedit komentar telah habis.', 'error');
+        renderComments();
+        return;
+      }
+
+      const updated = prompt('Edit komentar Anda:', cmt.text);
+      if (updated === null || !updated.trim()) return;
+
+      const { cleanedText, hasViolation } = filterAndCensorComment(updated.trim());
+      cmt.text = cleanedText;
+
+      setLoading(true, 'Menyimpan perubahan komentar...');
+      try {
+        await callGas('apiUpdateNewsComments', activeNewsId, item.comments);
+        showToast(hasViolation ? 'Kata tidak pantas otomatis disensor!' : 'Komentar diperbarui.', hasViolation ? 'warning' : 'success');
+        renderComments();
+      } catch (err) {
+        showToast('Gagal mengedit komentar: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function deleteComment(commentId) {
+      const item = appState.news.find(n => n.id === activeNewsId);
+      if (!item) return;
+      const cmt = item.comments.find(c => c.id === commentId);
+      if (!cmt) return;
+
+      const elapsedMs = Date.now() - new Date(cmt.createdAt).getTime();
+      if (currentUser.role !== 'admin' && elapsedMs > 15 * 60 * 1000) {
+        showToast('Batas waktu 15 menit untuk menghapus komentar telah habis.', 'error');
+        renderComments();
+        return;
+      }
+
+      const filtered = item.comments.filter(c => c.id !== commentId);
+      setLoading(true, 'Menghapus komentar...');
+      try {
+        await callGas('apiUpdateNewsComments', activeNewsId, filtered);
+        item.comments = filtered;
+        showToast('Komentar berhasil dihapus.', 'info');
+        renderComments();
+      } catch (err) {
+        showToast('Gagal menghapus komentar: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderGallery() {
+      const items = appState.gallery || [];
+      const container = document.getElementById('gallery-masonry');
+      const isAdmin = currentUser.role === 'admin';
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="glass-card" style="padding:28px; text-align:center;">Belum ada dokumentasi foto di galeri.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="masonry-item" onclick="openGalleryLightbox('${item.id}')">
+          <img src="${item.image}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+          <div class="masonry-caption">
+            <p style="font-weight:600; margin-bottom:${isAdmin ? '10px' : '0'};">${escapeHtml(item.caption)}</p>
+            ${isAdmin ? `
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-glass btn-sm" style="flex:1;" onclick="event.stopPropagation(); openGalleryModal('${item.id}')">✏️ Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" style="flex:1;" onclick="event.stopPropagation(); deleteGalleryItem('${item.id}')">🗑️ Hapus</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openGalleryLightbox(id) {
+      const item = appState.gallery.find(g => g.id === id);
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.image;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      openModal('modal-lightbox');
+    }
+
+    function openGalleryModal(editId = null) {
+      document.getElementById('gallery-edit-id').value = editId || '';
+      document.getElementById('gallery-input-file').value = '';
+      document.getElementById('gallery-input-url').value = '';
+
+      if (editId) {
+        const item = appState.gallery.find(g => g.id === editId);
+        if (!item) return;
+        document.getElementById('modal-gallery-title').textContent = 'Edit Keterangan Foto Galeri';
+        document.getElementById('gallery-upload-group').style.display = 'none';
+        document.getElementById('gallery-input-caption').value = item.caption;
+      } else {
+        document.getElementById('modal-gallery-title').textContent = 'Tambah Foto ke Galeri';
+        document.getElementById('gallery-upload-group').style.display = 'block';
+        document.getElementById('gallery-input-caption').value = '';
+      }
+      openModal('modal-gallery');
+    }
+
+    function saveGalleryItem() {
+      const editId = document.getElementById('gallery-edit-id').value;
+      const caption = document.getElementById('gallery-input-caption').value.trim();
+      if (!caption) {
+        showToast('Keterangan foto wajib diisi!', 'warning');
+        return;
+      }
+
+      const sendToServer = async (imgSrc) => {
+        if (!editId && !imgSrc) {
+          showToast('Silakan pilih file gambar atau masukkan URL foto.', 'warning');
+          return;
+        }
+        closeModal('modal-gallery');
+        setLoading(true, 'Menyimpan foto galeri...');
+        try {
+          await callGas('apiSaveGallery', { id: editId || null, image: imgSrc, caption });
+          showToast(editId ? 'Keterangan foto diperbarui!' : 'Foto baru ditambahkan ke galeri!', 'success');
+          await syncAllData(false);
+        } catch (err) {
+          showToast('Gagal menyimpan galeri: ' + err.message, 'error');
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      if (editId) { sendToServer(''); return; }
+
+      const fileInput = document.getElementById('gallery-input-file');
+      const urlInput = document.getElementById('gallery-input-url').value.trim();
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => sendToServer(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        sendToServer(urlInput);
+      }
+    }
+
+    async function deleteGalleryItem(id) {
+      if (!confirm('Hapus foto ini dari galeri?')) return;
+      setLoading(true, 'Menghapus foto galeri...');
+      try {
+        await callGas('apiDeleteGallery', id);
+        showToast('Foto berhasil dihapus dari galeri.', 'info');
+        await syncAllData(false);
+      } catch (err) {
+        showToast('Gagal menghapus foto: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderPeopleSection() {
+      const query = document.getElementById('people-search').value.toLowerCase().trim();
+      const filter = document.getElementById('people-filter').value;
+      const isAdmin = currentUser.role === 'admin';
+
+      const coaches = appState.coaches || [];
+      const athletes = (appState.users || []).filter(u => u.role === 'athlete');
+
+      const coachesBlock = document.getElementById('coaches-block');
+      const athletesBlock = document.getElementById('athletes-block');
+
+      let filteredCoaches = coaches.filter(c => {
+        const roleLabel = c.coachRole === 'Head Coach' ? 'Head Coach' : 'Coach';
+        const matchSearch = c.name.toLowerCase().includes(query) ||
+          roleLabel.toLowerCase().includes(query) ||
+          (c.bio || '').toLowerCase().includes(query);
+        if (!matchSearch) return false;
+        if (filter === 'ATHLETE') return false;
+        if (filter === 'Head Coach') return roleLabel === 'Head Coach';
+        if (filter === 'Coach') return roleLabel === 'Coach';
+        return true;
+      });
+
+      let filteredAthletes = athletes.filter(a => {
+        const matchSearch = a.fullName.toLowerCase().includes(query) ||
+          a.kelas.toLowerCase().includes(query) ||
+          a.username.toLowerCase().includes(query);
+        if (!matchSearch) return false;
+        if (['COACH_ALL', 'Head Coach', 'Coach'].includes(filter)) return false;
+        return true;
+      });
+
+      coachesBlock.style.display = (filter === 'ATHLETE') ? 'none' : 'block';
+      athletesBlock.style.display = (['COACH_ALL', 'Head Coach', 'Coach'].includes(filter)) ? 'none' : 'block';
+
+      document.getElementById('coaches-grid').innerHTML = filteredCoaches.length
+        ? filteredCoaches.map(c => {
+            const roleLabel = c.coachRole === 'Head Coach' ? 'Head Coach' : 'Coach';
+            const badgeClass = roleLabel === 'Head Coach' ? 'badge-admin' : 'badge-coach';
+            return `
+              <div class="glass-card-glow person-card" onclick="openPersonDetailModal('coach', '${escapeHtml(c.id)}')">
+                <img src="${c.avatar || DEFAULT_AVATAR}" class="person-avatar" alt="${escapeHtml(c.name)}" />
+                <div style="margin-bottom:8px;">
+                  <span class="badge-role ${badgeClass}">${escapeHtml(roleLabel.toUpperCase())}</span>
+                </div>
+                <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">${escapeHtml(c.name)}</h4>
+                <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.45;">${escapeHtml(c.bio || '')}</p>
+                <div class="person-card-hint">🔍 Klik kartu untuk lihat detail</div>
+                ${isAdmin ? `
+                  <div style="display:flex; gap:6px; margin-top:14px;">
+                    <button type="button" class="btn btn-glass btn-sm" style="flex:1;" onclick="event.stopPropagation(); openCoachModal('${c.id}')">Edit</button>
+                    <button type="button" class="btn btn-danger btn-sm" style="flex:1;" onclick="event.stopPropagation(); deleteCoach('${c.id}')">Hapus</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')
+        : `<p style="color:var(--text-muted); font-size:0.9rem;">Tidak ada data pelatih yang sesuai filter.</p>`;
+
+      document.getElementById('athletes-grid').innerHTML = filteredAthletes.length
+        ? filteredAthletes.map(a => `
+            <div class="glass-card person-card" onclick="openPersonDetailModal('athlete', '${escapeHtml(a.id)}')">
+              <img src="${a.avatar || DEFAULT_AVATAR}" class="person-avatar" style="border-color:var(--neon-green);" alt="${escapeHtml(a.fullName)}" />
+              <div style="margin-bottom:8px;">
+                <span class="badge-role badge-athlete">KELAS ${escapeHtml(a.kelas)}</span>
+              </div>
+              <h4 style="font-size:1.02rem; font-weight:800; margin-bottom:4px;">${escapeHtml(a.fullName)}</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(a.gender)} • ${a.age ? a.age + ' Tahun' : 'Atlet SMPN 19'}</p>
+              <div class="person-card-hint">🔍 Klik kartu untuk lihat detail</div>
+            </div>
+          `).join('')
+        : `<p style="color:var(--text-muted); font-size:0.9rem;">Tidak ada atlet terdaftar yang sesuai pencarian.</p>`;
+    }
+
+    // ==================== DETAIL POP-UP & PHOTO ZOOM (COACH / ATHLETE) ====================
+    let personZoomState = {
+      scale: 1,
+      x: 0,
+      y: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0
+    };
+
+    function normalizePersonName(nameStr) {
+      return String(nameStr || '')
+        .split(',')[0]
+        .trim()
+        .toLowerCase();
+    }
+
+    function openPersonDetailModal(type, id) {
+      const badgeEl = document.getElementById('person-detail-badge');
+      const avatarEl = document.getElementById('person-detail-avatar');
+      const fieldsEl = document.getElementById('person-detail-fields');
+
+      resetPersonZoom();
+
+      if (type === 'coach') {
+        const c = (appState.coaches || []).find(item => String(item.id) === String(id));
+        if (!c) return;
+
+        const roleLabel = c.coachRole === 'Head Coach' ? 'Head Coach' : 'Coach';
+        badgeEl.textContent = roleLabel.toUpperCase();
+        badgeEl.className = roleLabel === 'Head Coach' ? 'badge-role badge-admin' : 'badge-role badge-coach';
+        avatarEl.src = c.avatar || DEFAULT_AVATAR;
+
+        const targetNormName = normalizePersonName(c.name);
+        let linkedUser = (appState.users || []).find(u => {
+          const uNorm = normalizePersonName(u.fullName);
+          return uNorm === targetNormName || uNorm.includes(targetNormName) || targetNormName.includes(uNorm);
+        });
+
+        if (!linkedUser && roleLabel === 'Head Coach') {
+          linkedUser = (appState.users || []).find(u => u.role === 'admin');
+        }
+
+        const genderVal = linkedUser && linkedUser.gender ? linkedUser.gender : '-';
+        const ageVal = linkedUser
+          ? (linkedUser.age !== null && linkedUser.age !== undefined ? linkedUser.age : calculateAgeFromDOB(linkedUser.dob))
+          : null;
+        const umurText = (ageVal !== null && ageVal !== undefined) ? `${ageVal} Tahun` : '-';
+
+        fieldsEl.innerHTML = `
+          <div class="person-detail-item full">
+            <div class="person-detail-label">Nama Lengkap</div>
+            <div class="person-detail-val">${escapeHtml(c.name || '-')}</div>
+          </div>
+          <div class="person-detail-item">
+            <div class="person-detail-label">Kelas / Jabatan</div>
+            <div class="person-detail-val">${escapeHtml(roleLabel)}</div>
+          </div>
+          <div class="person-detail-item">
+            <div class="person-detail-label">Gender</div>
+            <div class="person-detail-val">${escapeHtml(genderVal)}</div>
+          </div>
+          <div class="person-detail-item full">
+            <div class="person-detail-label">Umur</div>
+            <div class="person-detail-val">${escapeHtml(umurText)}</div>
+          </div>
+        `;
+      } else {
+        const a = (appState.users || []).find(item => String(item.id) === String(id));
+        if (!a) return;
+
+        const ageVal = a.age !== null && a.age !== undefined
+          ? a.age
+          : calculateAgeFromDOB(a.dob);
+        const umurText = (ageVal !== null && ageVal !== undefined) ? `${ageVal} Tahun` : '-';
+
+        badgeEl.textContent = `ATLET • KELAS ${a.kelas || '-'}`;
+        badgeEl.className = 'badge-role badge-athlete';
+        avatarEl.src = a.avatar || DEFAULT_AVATAR;
+
+        fieldsEl.innerHTML = `
+          <div class="person-detail-item full">
+            <div class="person-detail-label">Nama Lengkap</div>
+            <div class="person-detail-val">${escapeHtml(a.fullName || '-')}</div>
+          </div>
+          <div class="person-detail-item">
+            <div class="person-detail-label">Kelas</div>
+            <div class="person-detail-val">${escapeHtml(a.kelas || '-')}</div>
+          </div>
+          <div class="person-detail-item">
+            <div class="person-detail-label">Gender</div>
+            <div class="person-detail-val">${escapeHtml(a.gender || '-')}</div>
+          </div>
+          <div class="person-detail-item full">
+            <div class="person-detail-label">Umur</div>
+            <div class="person-detail-val">${escapeHtml(umurText)}</div>
+          </div>
+        `;
+      }
+
+      openModal('modal-person-detail');
+    }
+
+    function applyPersonZoomTransform() {
+      const img = document.getElementById('person-detail-avatar');
+      const stageEl = document.getElementById('person-zoom-stage');
+      const slider = document.getElementById('person-zoom-slider');
+      const pctEl = document.getElementById('person-zoom-pct');
+
+      if (personZoomState.scale <= 1) {
+        personZoomState.scale = 1;
+        personZoomState.x = 0;
+        personZoomState.y = 0;
+        stageEl.classList.remove('zoomed');
+      } else {
+        const maxOffset = (personZoomState.scale - 1) * 95;
+        personZoomState.x = Math.max(-maxOffset, Math.min(maxOffset, personZoomState.x));
+        personZoomState.y = Math.max(-maxOffset, Math.min(maxOffset, personZoomState.y));
+        stageEl.classList.add('zoomed');
+      }
+
+      img.style.transform = `translate(${personZoomState.x}px, ${personZoomState.y}px) scale(${personZoomState.scale})`;
+      slider.value = personZoomState.scale.toFixed(2);
+      pctEl.textContent = `${Math.round(personZoomState.scale * 100)}%`;
+    }
+
+    function setPersonZoom(newScale) {
+      personZoomState.scale = Math.max(1, Math.min(3.5, newScale));
+      applyPersonZoomTransform();
+    }
+
+    function adjustPersonZoom(delta) {
+      setPersonZoom(personZoomState.scale + delta);
+    }
+
+    function resetPersonZoom() {
+      personZoomState = { scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
+      applyPersonZoomTransform();
+    }
+
+    function initPersonZoomHandlers() {
+      const stageEl = document.getElementById('person-zoom-stage');
+      if (!stageEl) return;
+
+      stageEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.25 : -0.25;
+        adjustPersonZoom(delta);
+      }, { passive: false });
+
+      stageEl.addEventListener('dblclick', () => {
+        if (personZoomState.scale > 1) resetPersonZoom();
+        else setPersonZoom(2.2);
+      });
+
+      stageEl.addEventListener('mousedown', (e) => {
+        if (personZoomState.scale <= 1) return;
+        personZoomState.dragging = true;
+        personZoomState.startX = e.clientX - personZoomState.x;
+        personZoomState.startY = e.clientY - personZoomState.y;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!personZoomState.dragging) return;
+        personZoomState.x = e.clientX - personZoomState.startX;
+        personZoomState.y = e.clientY - personZoomState.startY;
+        applyPersonZoomTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        personZoomState.dragging = false;
+      });
+
+      stageEl.addEventListener('touchstart', (e) => {
+        if (personZoomState.scale <= 1 || e.touches.length !== 1) return;
+        personZoomState.dragging = true;
+        personZoomState.startX = e.touches[0].clientX - personZoomState.x;
+        personZoomState.startY = e.touches[0].clientY - personZoomState.y;
+      });
+
+      stageEl.addEventListener('touchmove', (e) => {
+        if (!personZoomState.dragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        personZoomState.x = e.touches[0].clientX - personZoomState.startX;
+        personZoomState.y = e.touches[0].clientY - personZoomState.startY;
+        applyPersonZoomTransform();
+      }, { passive: false });
+
+      stageEl.addEventListener('touchend', () => {
+        personZoomState.dragging = false;
+      });
+    }
+
+    function syncCoachUrlPreview(url) {
+      document.getElementById('coach-cropped-data').value = '';
+      document.getElementById('coach-preview-avatar').src = url.trim() || DEFAULT_AVATAR;
+    }
+
+    function openCoachModal(editId = null) {
+      document.getElementById('coach-edit-id').value = editId || '';
+      document.getElementById('coach-input-file').value = '';
+      document.getElementById('coach-cropped-data').value = '';
+
+      if (editId) {
+        const c = appState.coaches.find(item => item.id === editId);
+        if (!c) return;
+        document.getElementById('modal-coach-title').textContent = 'Edit Profil Pelatih';
+        document.getElementById('coach-input-name').value = c.name;
+        document.getElementById('coach-input-role').value = (c.coachRole === 'Head Coach') ? 'Head Coach' : 'Coach';
+        document.getElementById('coach-input-bio').value = c.bio || '';
+        document.getElementById('coach-input-url').value = c.avatar || '';
+        document.getElementById('coach-preview-avatar').src = c.avatar || DEFAULT_AVATAR;
+      } else {
+        document.getElementById('modal-coach-title').textContent = 'Tambah Pelatih Baru';
+        document.getElementById('coach-input-name').value = '';
+        document.getElementById('coach-input-role').value = 'Coach';
+        document.getElementById('coach-input-bio').value = '';
+        document.getElementById('coach-input-url').value = '';
+        document.getElementById('coach-preview-avatar').src = DEFAULT_AVATAR;
+      }
+      openModal('modal-coach');
+    }
+
+    async function saveCoach() {
+      const editId = document.getElementById('coach-edit-id').value;
+      const name = document.getElementById('coach-input-name').value.trim();
+      const coachRole = document.getElementById('coach-input-role').value;
+      const bio = document.getElementById('coach-input-bio').value.trim();
+      const croppedData = document.getElementById('coach-cropped-data').value;
+      const url = document.getElementById('coach-input-url').value.trim();
+
+      if (!name) {
+        showToast('Nama lengkap pelatih wajib diisi!', 'warning');
+        return;
+      }
+
+      const finalAvatar = croppedData || url;
+
+      closeModal('modal-coach');
+      setLoading(true, 'Menyimpan profil pelatih...');
+      try {
+        await callGas('apiSaveCoach', { id: editId || null, name, coachRole, bio, avatar: finalAvatar });
+        showToast(editId ? 'Data pelatih diperbarui!' : 'Pelatih baru ditambahkan!', 'success');
+        await syncAllData(false);
+      } catch (err) {
+        showToast('Gagal menyimpan pelatih: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function deleteCoach(id) {
+      if (!confirm('Hapus data pelatih ini?')) return;
+      setLoading(true, 'Menghapus data pelatih...');
+      try {
+        await callGas('apiDeleteCoach', id);
+        showToast('Data pelatih berhasil dihapus.', 'info');
+        await syncAllData(false);
+      } catch (err) {
+        showToast('Gagal menghapus pelatih: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function openCreateCoachAccountModal() {
+      const select = document.getElementById('coach-acc-select');
+      const coachList = (appState.coaches || []).filter(c => c.coachRole === 'Coach');
+      select.innerHTML = `<option value="">-- Pilih dari Daftar Coach (Opsional) --</option>` +
+        coachList.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+
+      document.getElementById('coach-acc-fullname').value = '';
+      document.getElementById('coach-acc-gender').value = 'Laki-Laki';
+      document.getElementById('coach-acc-dob').value = '';
+      document.getElementById('coach-acc-username').value = '';
+      document.getElementById('coach-acc-password').value = '';
+      openModal('modal-coach-account');
+    }
+
+    function fillCoachNameFromSelect(val) {
+      if (val) document.getElementById('coach-acc-fullname').value = val;
+    }
+
+    async function submitCreateCoachAccount() {
+      const fullName = document.getElementById('coach-acc-fullname').value.trim();
+      const gender = document.getElementById('coach-acc-gender').value;
+      const dob = document.getElementById('coach-acc-dob').value;
+      const username = document.getElementById('coach-acc-username').value.trim();
+      const password = document.getElementById('coach-acc-password').value;
+
+      if (!fullName || !gender || !dob || !username || !password) {
+        showToast('Semua kolom akun Coach wajib diisi!', 'warning');
+        return;
+      }
+      if (/\s/.test(username)) {
+        showToast('Username tidak boleh mengandung spasi.', 'warning');
+        return;
+      }
+
+      closeModal('modal-coach-account');
+      setLoading(true, 'Membuat akun login Coach...');
+      try {
+        const res = await callGas('apiRegister', {
+          role: 'coach', fullName, kelas: 'Coach', gender, dob, username, password,
+          age: calculateAgeFromDOB(dob), height: null, weight: null, activity: ''
+        });
+        if (!res.success) {
+          showToast(res.message, 'error');
+          return;
+        }
+        showToast(`Akun Coach untuk ${fullName} berhasil dibuat! (Username: ${username})`, 'success');
+        await syncAllData(false);
+      } catch (err) {
+        showToast('Gagal membuat akun Coach: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
