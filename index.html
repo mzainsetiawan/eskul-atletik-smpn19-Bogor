@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Eskul Atletik — SMPN 19 Bogor</title>
+  <link rel="icon" type="image/png" href="Logo Atletik favicon.png?v=1">
+  <link rel="apple-touch-icon" href="Logo Atletik favicon.png?v=1">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -159,11 +162,48 @@
     .auth-card { width: 100%; max-width: 460px; padding: 34px 28px; text-align: center; }
     .register-card { max-width: 620px; }
 
+    @keyframes logoPulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 22px rgba(57, 255, 20, 0.3);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 38px rgba(57, 255, 20, 0.7), 0 0 15px rgba(255, 107, 0, 0.4);
+      }
+    }
+
+    @keyframes logoSpinIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-180deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
     .brand-logo-box {
       width: 104px; height: 104px; margin: 0 auto 14px; border-radius: 50%;
       padding: 4px; background: linear-gradient(135deg, var(--neon-green), var(--neon-orange));
       box-shadow: 0 0 28px rgba(57, 255, 20, 0.28);
+      animation: logoPulseGlow 3s ease-in-out infinite;
     }
+
+    .brand-logo-box svg {
+      animation: logoSpinIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .nav-brand-logo {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .nav-brand:hover .nav-brand-logo {
+      transform: rotate(360deg) scale(1.08);
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.65);
+    }
+    
     .auth-title {
       font-size: 1.55rem; font-weight: 800; letter-spacing: -0.4px;
       background: linear-gradient(90deg, #ffffff, #39ff14);
