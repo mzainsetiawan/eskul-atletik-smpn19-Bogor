@@ -3,10 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Eskul Atletik — SMPN 19 Bogor</title>
+  <title>Eskul Atletik SMPN 19 Bogor — Portal Resmi Ekstrakurikuler Atletik</title>
+  <meta name="description" content="Selamat datang di Portal Resmi Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor. Informasi pembinaan atletik, prestasi, berita, galeri, serta Instagram resmi @atletik_19." />
+  <meta name="keywords" content="Eskul Atletik SMPN 19 Bogor, Ekstrakurikuler Atletik SMPN 19 Bogor, Atletik SMP 19 Bogor, atletik_19, Portal Eskul Atletik Bogor" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://eskul-atletik-smpn19-bogor.web.id/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Eskul Atletik SMPN 19 Bogor — Portal Resmi" />
+  <meta property="og:description" content="Selamat datang di Portal Resmi Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor. Ikuti juga Instagram resmi kami di @atletik_19." />
+  <meta property="og:url" content="https://eskul-atletik-smpn19-bogor.web.id/" />
+  <meta property="og:image" content="https://eskul-atletik-smpn19-bogor.web.id/Logo%20Atletik%20favicon.png" />
+
   <link rel="icon" type="image/png" href="Logo Atletik favicon.png?v=1">
   <link rel="apple-touch-icon" href="Logo Atletik favicon.png?v=1">
-  
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsOrganization",
+    "name": "Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor",
+    "alternateName": "Eskul Atletik SMPN 19 Bogor",
+    "url": "https://eskul-atletik-smpn19-bogor.web.id/",
+    "logo": "https://eskul-atletik-smpn19-bogor.web.id/Logo%20Atletik%20favicon.png",
+    "sport": "Athletics",
+    "description": "Selamat datang di Portal Resmi Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor. Instagram resmi @atletik_19.",
+    "sameAs": [
+      "https://www.instagram.com/atletik_19/"
+    ],
+    "parentOrganization": {
+      "@type": "EducationalOrganization",
+      "name": "SMPN 19 Bogor"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,6 +141,11 @@
       color: #fff; box-shadow: 0 6px 20px rgba(255, 107, 0, 0.32);
     }
     .btn-orange:hover { filter: brightness(1.08); }
+    .btn-instagram {
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      color: #fff; box-shadow: 0 6px 20px rgba(221, 42, 123, 0.32);
+    }
+    .btn-instagram:hover { filter: brightness(1.08); }
     .btn-whatsapp {
       background: linear-gradient(135deg, #25D366, #128C7E);
       color: #ffffff; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.28);
@@ -126,6 +162,105 @@
     }
     .btn-danger:hover { background: rgba(239, 68, 68, 0.35); color: #fff; }
     .btn-sm { padding: 7px 13px; font-size: 0.8rem; border-radius: 9px; }
+
+    /* Public Landing Page */
+    .public-landing {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .public-navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 15, 30, 0.88); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .public-hero-wrap {
+      flex: 1;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 18px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-banner-card {
+      padding: 42px 28px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--neon-green-dim);
+      border: 1px solid rgba(57, 255, 20, 0.35);
+      color: var(--neon-green);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 16px;
+    }
+    .hero-heading {
+      font-size: clamp(1.45rem, 3.3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffffff 15%, #39ff14 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .public-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .public-info-card {
+      padding: 22px;
+    }
+    .public-info-icon {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    .public-info-card h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .public-info-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .public-footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .public-footer a {
+      color: var(--neon-green);
+      text-decoration: none;
+      font-weight: 700;
+    }
 
     /* Form Controls */
     .form-group { margin-bottom: 16px; text-align: left; }
@@ -156,7 +291,7 @@
 
     /* Auth Layout */
     .auth-wrapper {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; display: none; align-items: center; justify-content: center;
       padding: 24px 16px;
     }
     .auth-card { width: 100%; max-width: 460px; padding: 34px 28px; text-align: center; }
@@ -203,7 +338,7 @@
       transform: rotate(360deg) scale(1.08);
       box-shadow: 0 0 18px rgba(57, 255, 20, 0.65);
     }
-    
+
     .auth-title {
       font-size: 1.55rem; font-weight: 800; letter-spacing: -0.4px;
       background: linear-gradient(90deg, #ffffff, #39ff14);
@@ -255,7 +390,7 @@
     @media (max-width: 820px) {
       .desktop-nav-links { display: none; }
       .bottom-navbar { display: flex; }
-      .top-navbar { padding: 10px 16px; }
+      .top-navbar, .public-navbar { padding: 10px 14px; }
     }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 26px 18px; }
@@ -556,6 +691,82 @@
     </symbol>
   </svg>
 
+  <!-- ==================== 0. PUBLIC LANDING PAGE (TERINDEKS GOOGLE) ==================== -->
+  <div id="public-landing-view" class="public-landing">
+    <header class="public-navbar">
+      <div class="nav-brand" onclick="showPublicLanding()">
+        <div class="nav-brand-logo">
+          <svg width="100%" height="100%"><use href="#logo-atletik-smpn19"/></svg>
+        </div>
+        <div class="nav-brand-text">
+          <span style="font-size:0.98rem; font-weight:800; color:#fff; display:block; line-height:1.15;">ATLETIK SMPN 19 BOGOR</span>
+          <span style="font-size:0.72rem; color:var(--neon-green); font-weight:700; letter-spacing:0.5px;">PORTAL RESMI ESKUL</span>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="https://www.instagram.com/atletik_19/" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" title="Instagram Resmi @atletik_19">
+          📸 @atletik_19
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAuthView('login')">
+          🔐 Login Anggota / Pelatih
+        </button>
+      </div>
+    </header>
+
+    <main class="public-hero-wrap">
+      <section class="glass-card-glow hero-banner-card">
+        <div class="brand-logo-box">
+          <svg width="100%" height="100%"><use href="#logo-atletik-smpn19"/></svg>
+        </div>
+        <div class="hero-eyebrow">🏅 PORTAL RESMI • SMP NEGERI 19 BOGOR</div>
+        <h1 class="hero-heading">Selamat datang di Portal Resmi Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor</h1>
+        <p class="hero-desc">
+          Wadah pembinaan bakat, prestasi, dan sportivitas pelajar SMPN 19 Bogor pada cabang olahraga atletik (nomor lari, lompat, dan lempar). Ikuti aktivitas terbaru kami melalui Instagram resmi <a href="https://www.instagram.com/atletik_19/" target="_blank" rel="noopener noreferrer" style="color:var(--neon-green); font-weight:700; text-decoration:none;">@atletik_19</a> atau masuk ke portal anggota untuk mengakses profil atlet, analisis kebugaran BMI &amp; TDEE, berita, serta galeri kegiatan.
+        </p>
+
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-primary" onclick="openAuthView('login')">
+            🔐 Login Anggota / Pelatih
+          </button>
+          <button type="button" class="btn btn-glass" onclick="openAuthView('register')">
+            📝 Daftar Atlet Baru
+          </button>
+          <a href="https://www.instagram.com/atletik_19/" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+            📸 Instagram @atletik_19
+          </a>
+        </div>
+      </section>
+
+      <section class="public-info-grid" aria-label="Informasi Ekstrakurikuler Atletik SMPN 19 Bogor">
+        <article class="glass-card public-info-card">
+          <div class="public-info-icon">🏃‍♂️</div>
+          <h2>Program Pembinaan Atletik</h2>
+          <p>Latihan terstruktur mencakup nomor lari sprint, lari jarak menengah, lompat jauh, tolak peluru, dan lempar lembing untuk persiapan kejuaraan pelajar tingkat kota hingga nasional (O2SN &amp; KAPB).</p>
+        </article>
+
+        <article class="glass-card public-info-card">
+          <div class="public-info-icon">📊</div>
+          <h2>Monitoring Fisik &amp; Gizi Atlet</h2>
+          <p>Setiap anggota terdaftar memiliki dashboard pemantauan antropometri, Indeks Massa Tubuh (BMI), serta perhitungan kebutuhan kalori harian (TDEE) guna mendukung performa latihan optimal.</p>
+        </article>
+
+        <article class="glass-card public-info-card">
+          <div class="public-info-icon">📸</div>
+          <h2>Media Sosial &amp; Dokumentasi</h2>
+          <p>Lihat dokumentasi latihan rutin, informasi jadwal lomba, dan pengumuman resmi Eskul Atletik SMPN 19 Bogor melalui akun Instagram resmi <strong><a href="https://www.instagram.com/atletik_19/" target="_blank" rel="noopener noreferrer" style="color:var(--neon-orange); text-decoration:none;">@atletik_19</a></strong>.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="public-footer">
+      <p>
+        <strong>Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor</strong> • Kota Bogor, Jawa Barat •
+        Instagram Resmi: <a href="https://www.instagram.com/atletik_19/" target="_blank" rel="noopener noreferrer">@atletik_19</a>
+      </p>
+    </footer>
+  </div>
+
   <!-- ==================== 1. AUTHENTICATION VIEW ==================== -->
   <div id="auth-view" class="auth-wrapper">
     <div id="login-card" class="glass-card-glow auth-card">
@@ -591,8 +802,12 @@
         Masuk ke Aplikasi
       </button>
 
-      <button type="button" class="btn btn-glass" style="width:100%;" onclick="switchAuthPage('register')">
+      <button type="button" class="btn btn-glass" style="width:100%; margin-bottom:10px;" onclick="switchAuthPage('register')">
         Daftar / Register Akun Baru
+      </button>
+
+      <button type="button" class="btn btn-glass btn-sm" style="width:100%; color:var(--text-muted);" onclick="showPublicLanding()">
+        ← Kembali ke Halaman Depan
       </button>
     </div>
 
@@ -691,7 +906,7 @@
           <svg width="100%" height="100%"><use href="#logo-atletik-smpn19"/></svg>
         </div>
         <div class="nav-brand-text">
-          <h1>ATLETIK SMPN 19 BOGOR</h1>
+          <span style="font-size:1rem; font-weight:800; line-height:1.1; display:block; color:#fff;">ATLETIK SMPN 19 BOGOR</span>
           <span>ESKUL ATLETIK</span>
         </div>
       </div>
@@ -1149,7 +1364,6 @@
 
   <script>
     // ==================== KONFIGURASI BACKEND GOOGLE APPS SCRIPT ====================
-    // Ganti URL di bawah ini dengan URL Web App Google Apps Script Anda (/exec)
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyth9OR6vc_gMmebbf_Yrp-GyPk9l9xhcVCcWbre3IJ7uDYArgnldtB5oUzb7_ni2GakA/exec";
 
     const SESSION_KEY = 'eskul_atletik_ghpages_session_v1';
@@ -1168,6 +1382,21 @@
     let appState = { users: [], news: [], gallery: [], coaches: [], spreadsheetUrl: '', webAppUrl: '' };
     let currentUser = null;
     let activeNewsId = null;
+
+    function showPublicLanding() {
+      document.getElementById('public-landing-view').style.display = 'flex';
+      document.getElementById('auth-view').style.display = 'none';
+      document.getElementById('app-shell').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAuthView(mode = 'login') {
+      document.getElementById('public-landing-view').style.display = 'none';
+      document.getElementById('auth-view').style.display = 'flex';
+      document.getElementById('app-shell').style.display = 'none';
+      switchAuthPage(mode);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function setLoading(show, text = 'Menyinkronkan data...') {
       const loader = document.getElementById('global-loader');
@@ -1292,9 +1521,13 @@
         } catch (e) {
           localStorage.removeItem(SESSION_KEY);
           sessionStorage.removeItem(SESSION_KEY);
+          showPublicLanding();
         }
       } else if (INITIAL_NEWS_ID) {
+        openAuthView('login');
         showToast('Silakan login terlebih dahulu untuk membaca berita yang dibagikan.', 'info');
+      } else {
+        showPublicLanding();
       }
     });
 
@@ -1388,13 +1621,13 @@
       currentUser = null;
       activeNewsId = null;
       document.getElementById('admin-sheet-slot').innerHTML = '';
-      document.getElementById('app-shell').style.display = 'none';
-      document.getElementById('auth-view').style.display = 'flex';
       document.getElementById('login-password').value = '';
+      showPublicLanding();
       showToast('Anda telah berhasil logout.', 'info');
     }
 
     function enterApp() {
+      document.getElementById('public-landing-view').style.display = 'none';
       document.getElementById('auth-view').style.display = 'none';
       document.getElementById('app-shell').style.display = 'block';
 
@@ -1814,7 +2047,7 @@
         });
         const mediaHtml = item.image
           ? `<img src="${item.image}" class="news-media" alt="${escapeHtml(item.title)}" />`
-          : `<div class="news-media" style="display:flex; align-items:center; justify-content:center; font-size:2.5rem;">🏃♂️</div>`;
+          : `<div class="news-media" style="display:flex; align-items:center; justify-content:center; font-size:2.5rem;">🏃‍♂️</div>`;
 
         const adminBtns = isAdmin ? `
           <div style="display:flex; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
