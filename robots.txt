@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eskul-atletik-smpn19-bogor.web.id/sitemap.xml
