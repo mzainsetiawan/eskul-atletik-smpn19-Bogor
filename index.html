@@ -13,10 +13,13 @@
   <meta property="og:title" content="Eskul Atletik SMPN 19 Bogor — Portal Resmi" />
   <meta property="og:description" content="Selamat datang di Portal Resmi Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor. Ikuti juga Instagram resmi kami di @atletik_19." />
   <meta property="og:url" content="https://eskul-atletik-smpn19-bogor.web.id/" />
-  <meta property="og:image" content="https://eskul-atletik-smpn19-bogor.web.id/Logo%20Atletik%20favicon.png" />
+  <meta property="og:image" content="https://eskul-atletik-smpn19-bogor.web.id/logo-atletik-favicon.png" />
 
-  <link rel="icon" type="image/png" href="Logo Atletik favicon.png?v=1">
-  <link rel="apple-touch-icon" href="Logo Atletik favicon.png?v=1">
+  <!-- Pastikan nama file di hosting diubah menjadi: logo-atletik-favicon.png (tanpa spasi, dimensi 96x96 atau 144x144 px) -->
+  <link rel="icon" type="image/png" sizes="96x96" href="https://eskul-atletik-smpn19-bogor.web.id/logo-atletik-favicon.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://eskul-atletik-smpn19-bogor.web.id/logo-atletik-favicon.png?v=2">
+  <link rel="shortcut icon" href="https://eskul-atletik-smpn19-bogor.web.id/logo-atletik-favicon.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://eskul-atletik-smpn19-bogor.web.id/logo-atletik-favicon.png?v=2">
 
   <script type="application/ld+json">
   {
@@ -25,7 +28,12 @@
     "name": "Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor",
     "alternateName": "Eskul Atletik SMPN 19 Bogor",
     "url": "https://eskul-atletik-smpn19-bogor.web.id/",
-    "logo": "https://eskul-atletik-smpn19-bogor.web.id/Logo%20Atletik%20favicon.png",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://eskul-atletik-smpn19-bogor.web.id/logo-atletik-favicon.png",
+      "width": 144,
+      "height": 144
+    },
     "sport": "Athletics",
     "description": "Selamat datang di Portal Resmi Ekstrakurikuler (Eskul) Atletik SMPN 19 Bogor. Instagram resmi @atletik_19.",
     "sameAs": [
@@ -320,8 +328,14 @@
     }
 
     .brand-logo-box {
-      width: 104px; height: 104px; margin: 0 auto 14px; border-radius: 50%;
-      padding: 4px; background: linear-gradient(135deg, var(--neon-green), var(--neon-orange));
+      width: 104px;
+      height: 104px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-orange));
       box-shadow: 0 0 28px rgba(57, 255, 20, 0.28);
       animation: logoPulseGlow 3s ease-in-out infinite;
     }
@@ -331,6 +345,18 @@
     }
 
     .nav-brand-logo {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      min-height: 42px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--neon-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
 
@@ -355,10 +381,9 @@
       position: sticky; top: 0; z-index: 100;
       background: rgba(7, 15, 30, 0.84); backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--glass-border);
-      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .nav-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .nav-brand-logo { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 2px solid var(--neon-green); }
+    .nav-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
     .nav-brand-text h1 { font-size: 1rem; font-weight: 800; line-height: 1.1; }
     .nav-brand-text span { font-size: 0.72rem; color: var(--neon-green); font-weight: 700; letter-spacing: 0.5px; }
 
@@ -391,6 +416,7 @@
       .desktop-nav-links { display: none; }
       .bottom-navbar { display: flex; }
       .top-navbar, .public-navbar { padding: 10px 14px; }
+      .nav-brand { gap: 10px; }
     }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 26px 18px; }
